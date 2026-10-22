@@ -1,0 +1,21 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "projects": "Projects",
+    "contact": "Contact"
+  },
+  "intro": {
+    "welcome": "Welcome",
+    "loading": "Loading experience...",
+    "enter": "Enter"
+  },
+  "hero": {
+    "greeting": "Hi, I'm",
+    "name": "Nang Vannet",
+    "role": "Full-Stack Product Developer",
+    "description": "Full-stack engineer focused on building scalable web apps, real-time systems, and interactive 3D interfaces.",
+    "cta_projects": "View my Work",
+    "cta_contact": "Get in Touch"
+  }
+}
