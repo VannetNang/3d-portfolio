@@ -5,7 +5,7 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import Icon from "./Icon";
 import LanguageSwitcher from "./LanguageSwitcher";
-import { warmFonts } from "../utils/i18n";
+import { warmFonts } from "../../utils/i18n";
 
 const LINKS = ["home", "about", "projects", "experience", "contact"];
 

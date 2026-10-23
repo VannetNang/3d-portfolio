@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import IntroLoader from "./components/IntroLoader";
-import Navbar from "./components/Navbar";
+import IntroLoader from "@/components/sections/IntroLoader";
+import Navbar from "@/components/shared/Navbar";
 
 export default function App() {
   const [heroReady, setHeroReady] = useState(false); // loader starts revealing

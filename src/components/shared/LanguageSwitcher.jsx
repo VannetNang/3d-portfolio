@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
-import { LANGUAGES, changeLanguage } from "../utils/i18n";
+import { LANGUAGES, changeLanguage } from "../../utils/i18n";
 import Icon from "./Icon";
 import Flag from "./Flag";
 

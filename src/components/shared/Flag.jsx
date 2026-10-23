@@ -1,6 +1,6 @@
-import cambodia from "../assets/icons/cambodia-flag.svg";
-import japan from "../assets/icons/japan-flag.svg";
-import uk from "../assets/icons/uk-flag.svg";
+import cambodia from "@/assets/icons/cambodia-flag.svg";
+import japan from "@/assets/icons/japan-flag.svg";
+import uk from "@/assets/icons/uk-flag.svg";
 
 // language code -> flag image
 const FLAGS = { km: cambodia, ja: japan, en: uk };
