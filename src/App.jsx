@@ -24,7 +24,6 @@ export default function App() {
       {!introDone && <IntroLoader onComplete={handleIntroComplete} />}
 
       <main>
-        <LanguageSwitcher className="fixed right-6 top-6 z-50" />
         {/* Mounted under the loader so the 3D scene loads during the intro */}
         <Hero ready={introDone} />
       </main>
