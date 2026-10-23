@@ -10,14 +10,40 @@ import { warmFonts } from "../../utils/i18n";
 const LINKS = ["home", "about", "projects", "experience", "contact"];
 
 export default function Navbar({ ready = false }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const lang = i18n.resolvedLanguage;
+
   const root = useRef(null);
+  const prevLang = useRef(lang);
+
   const [menu, setMenu] = useState(false);
 
   // Fetch the other languages' fonts quietly in the background
   useEffect(() => {
     warmFonts();
   }, []);
+
+  // Re-run the stagger whenever the language actually changes
+  useGSAP(
+    () => {
+      if (!ready || prevLang.current === lang) return;
+      prevLang.current = lang;
+      gsap.fromTo(
+        ".nav-item",
+        { autoAlpha: 0, y: -10 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.5,
+          stagger: 0.06,
+          delay: 0.15,
+          ease: "power3.out",
+          overwrite: "auto",
+        },
+      );
+    },
+    { scope: root, dependencies: [lang, ready] },
+  );
 
   // Hidden until the intro loader reveals the page, then drop in + stagger
   useGSAP(

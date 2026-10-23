@@ -41,7 +41,7 @@ i18n
    Font loading, so switching language never causes a font "pop":
    the language's font files are fully loaded BEFORE the text changes.
 ------------------------------------------------------------------ */
-const FONT_FOR = { en: "Inter", km: "Kantumruy Pro", ja: "Noto Sans JP" };
+const FONT_FOR = { en: "Inter", km: "Kantumruy Pro", ja: "Zen Kaku Gothic New" };
 const SAMPLE = { en: "Aa", km: "ខ្មែរ ភាសា", ja: "日本語 あ" };
 const WEIGHTS = [400, 500, 600, 700];
 
