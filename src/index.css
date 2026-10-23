@@ -1,1 +1,144 @@
 @import "tailwindcss";
+
+/* ---------- Fonts ---------- */
+/* English: Inter */
+@font-face {
+  font-family: "Inter";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/english/Inter-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/english/Inter-Medium.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/english/Inter-SemiBold.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/english/Inter-Bold.woff2") format("woff2");
+}
+
+/* Khmer: Kantumruy Pro */
+@font-face {
+  font-family: "Kantumruy Pro";
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/khmer/KantumruyPro-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Kantumruy Pro";
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/khmer/KantumruyPro-Medium.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Kantumruy Pro";
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/khmer/KantumruyPro-SemiBold.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Kantumruy Pro";
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/khmer/KantumruyPro-Bold.woff2") format("woff2");
+}
+
+/* Japanese: Noto Sans JP */
+@font-face {
+  font-family: "Noto Sans JP";
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/japanese/noto-sans-jp-v57-japanese-regular.woff2")
+    format("woff2");
+}
+@font-face {
+  font-family: "Noto Sans JP";
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/japanese/noto-sans-jp-v57-japanese-500.woff2")
+    format("woff2");
+}
+@font-face {
+  font-family: "Noto Sans JP";
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/japanese/noto-sans-jp-v57-japanese-600.woff2")
+    format("woff2");
+}
+@font-face {
+  font-family: "Noto Sans JP";
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/japanese/noto-sans-jp-v57-japanese-700.woff2")
+    format("woff2");
+}
+
+/* ---------- Base + per-language tuning ---------- */
+:root {
+  --font-stack:
+    "Inter", "Kantumruy Pro", "Noto Sans JP", system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  --lh-body: 1.6;
+  --lh-heading: 1.15;
+}
+
+html {
+  font-family: var(--font-stack);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-wrap: anywhere; /* Khmer/Japanese have no spaces: never overflow */
+}
+
+body {
+  font-family: var(--font-stack);
+  line-height: var(--lh-body);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: var(--lh-heading);
+}
+
+/* Khmer: stacked diacritics need more vertical room, glyphs run small */
+html[lang="km"] {
+  --lh-body: 1.85;
+  --lh-heading: 1.45;
+  font-size: 17px;
+}
+
+/* Japanese: full-width glyphs look larger, so scale down slightly */
+html[lang="ja"] {
+  --lh-body: 1.8;
+  --lh-heading: 1.35;
+  font-size: 15.5px;
+  line-break: strict;
+  word-break: normal;
+}
+
+/* Tracking hurts Khmer/Japanese; neutralize Tailwind's tracking-* utilities */
+html[lang="km"] *,
+html[lang="ja"] * {
+  letter-spacing: 0 !important;
+}
+
+/* Smooth language switches */
+body {
+  transition: font-size 0.2s ease;
+}
