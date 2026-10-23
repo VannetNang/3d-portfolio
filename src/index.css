@@ -106,10 +106,13 @@
 
 html {
   font-family: var(--font-stack);
-  font-size: 16px;
+  font-size: 16px; /* IDENTICAL for en / km / ja: never changes on language switch */
+  -webkit-text-size-adjust: 100%; /* stop mobile browsers auto-inflating text */
+  text-size-adjust: 100%;
+  font-synthesis: none; /* never fake bold/italic */
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  overflow-wrap: anywhere; /* Khmer/Japanese have no spaces: never overflow */
+  overflow-wrap: break-word;
 }
 
 body {
@@ -142,18 +145,16 @@ h4 {
   line-height: var(--lh-heading);
 }
 
-/* Khmer: stacked diacritics need more vertical room, glyphs run small */
+/* Khmer */
 html[lang="km"] {
-  --lh-body: 1.85;
-  --lh-heading: 1.45;
-  font-size: 17px;
+  --lh-body: 1.8;
+  --lh-heading: 1.4;
 }
 
-/* Japanese: full-width glyphs look larger, so scale down slightly */
+/* Japanese */
 html[lang="ja"] {
-  --lh-body: 1.8;
-  --lh-heading: 1.35;
-  font-size: 15.5px;
+  --lh-body: 1.75;
+  --lh-heading: 1.3;
   line-break: strict;
   word-break: normal;
 }
@@ -162,11 +163,6 @@ html[lang="ja"] {
 html[lang="km"] *,
 html[lang="ja"] * {
   letter-spacing: 0 !important;
-}
-
-/* Smooth language switches */
-body {
-  transition: font-size 0.2s ease;
 }
 
 body::before {

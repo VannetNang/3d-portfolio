@@ -1,10 +1,10 @@
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import IntroLoader from "./components/IntroLoader";
-import LanguageSwitcher from "./components/LanguageSwitcher";
-import Hero from "./sections/Hero";
+import Navbar from "./components/Navbar";
 
 export default function App() {
-  const [introDone, setIntroDone] = useState(false);
+  const [heroReady, setHeroReady] = useState(false); // loader starts revealing
+  const [introDone, setIntroDone] = useState(false); // loader finished, unmount it
 
   // Lock scroll while the intro plays; release when finished
   useEffect(() => {
@@ -15,18 +15,18 @@ export default function App() {
     };
   }, [introDone]);
 
-  // Stable reference so IntroLoader's props don't churn
-  const handleIntroComplete = useCallback(() => setIntroDone(true), []);
-
   return (
     <>
-      {/* Unmounted after completion, so it leaves no DOM behind */}
-      {!introDone && <IntroLoader onComplete={handleIntroComplete} />}
+      {!introDone && (
+        <IntroLoader
+          onReveal={() => setHeroReady(true)}
+          onComplete={() => setIntroDone(true)}
+        />
+      )}
 
-      <main>
-        {/* Mounted under the loader so the 3D scene loads during the intro */}
-        <Hero ready={introDone} />
-      </main>
+      <Navbar ready={heroReady} />
+
+      <main></main>
     </>
   );
 }
