@@ -7,14 +7,14 @@
   },
   "intro": {
     "welcome": "សូមស្វាគមន៍",
-    "loading": "កំពុងផ្ទុក...",
+    "loading": "កំពុងចូល...",
     "enter": "ចូល"
   },
   "hero": {
     "greeting": "សួស្តី ខ្ញុំគឺ",
     "name": "ណាង វណ្ណណែត",
     "role": "Full-Stack Product Developer",
-    "description": "Full-stack Engineer ដែលផ្តោតលើការកសាងកម្មវិធីវេបសាយដែលអាចពង្រីកទំហំបាន ប្រព័ន្ធដំណើរការភ្លាមៗ (Real-time) និងចំណុចប្រទាក់ 3D អន្តរកម្ម",
+    "description": "ហ្វូលស្តេក (Full-stack Engineer) ដែលផ្តោតលើការបង្កើតវេបសាយពេញលេញ, វេបសាយសម្រាប់ប្រព័ន្ធដំណើរការភ្លាមៗ (Real-time) និងការរចនាវេបសាយបែប 3D",
     "cta_projects": "មើលការងាររបស់ខ្ញុំ",
     "cta_contact": "ទាក់ទងមកខ្ញុំ"
   }

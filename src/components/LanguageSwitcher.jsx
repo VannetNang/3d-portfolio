@@ -24,7 +24,7 @@ export default function LanguageSwitcher({ className = "" }) {
           className={`rounded-full px-3 py-1 text-sm transition-colors ${
             current === code
               ? "bg-white text-black"
-              : "text-white/70 hover:text-white"
+              : "text-black/70 hover:text-black"
           }`}
         >
           {label}
