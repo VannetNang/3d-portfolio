@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import IntroLoader from "@/components/sections/IntroLoader";
 import Navbar from "@/components/shared/Navbar";
+import Hero from "@/sections/Hero";
 
 export default function App() {
   const [heroReady, setHeroReady] = useState(false); // loader starts revealing
@@ -26,7 +27,10 @@ export default function App() {
 
       <Navbar ready={heroReady} />
 
-      <main></main>
+      <main>
+        {/* Hero Section */}
+        <Hero ready={heroReady} />
+      </main>
     </>
   );
 }

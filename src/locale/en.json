@@ -13,10 +13,20 @@
   },
   "hero": {
     "greeting": "Hi, I'm",
+    "shaping": "Shaping",
+    "shapingEnd": "",
+    "line2": "into Real Projects",
+    "line3": "that Deliver Results",
     "name": "Nang Vannet",
     "role": "Full-Stack Product Developer",
-    "description": "Full-stack engineer focused on building scalable web apps, real-time systems, and interactive 3D interfaces.",
-    "cta_projects": "View my Work",
-    "cta_contact": "Get in Touch"
+    "intro": "Hi, I'm {{name}}, a {{role}} with a passion for building the web.",
+    "focus": {
+      "ideas": "Ideas",
+      "concepts": "Concepts",
+      "designs": "Designs",
+      "code": "Code"
+    },
+    "cta_projects": "View my work",
+    "cta_contact": "Contact me"
   }
 }

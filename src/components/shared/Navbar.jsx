@@ -70,7 +70,7 @@ export default function Navbar({ ready = false }) {
 
   return (
     <header ref={root} className="fixed inset-x-0 top-4 z-50 px-4">
-      <div className="relative mx-auto max-w-6xl">
+      <div className="relative mx-auto max-w-4xl">
         {/* ---------- Floating pill ---------- */}
         <div className="flex items-center justify-between rounded-full border border-ink/5 bg-white/80 px-5 py-2.5 shadow-[0_8px_30px_rgba(27,36,51,0.08)] backdrop-blur-md sm:px-7">
           <a

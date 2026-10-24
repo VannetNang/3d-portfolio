@@ -1,37 +1,15 @@
-import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
-import Navbar from "../components/Navbar";
+import HeroLeft from "@/components/sections/hero/HeroLeft";
 
 export default function Hero({ ready = false }) {
-  // 1) Hidden start state, applied before first paint
-  useGSAP(
-    () => {
-      gsap.set(".nav-item", { autoAlpha: 0, y: -16 });
-      gsap.set(".hero-fade", { autoAlpha: 0, y: 24 });
-      gsap.set(".hero-canvas", { autoAlpha: 0, scale: 0.94 });
-    },
-    { scope: root },
-  );
-
-  useGSAP(
-    () => {
-      if (!ready) return;
-      gsap
-        .timeline({ defaults: { ease: "power3.out" } })
-        .to(".nav-item", { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.08 })
-        .to(
-          ".hero-fade",
-          { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.1 },
-          "-=0.45",
-        )
-        .to(".hero-canvas", { autoAlpha: 1, scale: 1, duration: 1.2 }, "<");
-    },
-    { scope: root, dependencies: [ready] },
-  );
-
   return (
-    <section id="home" className="relative min-h-screen overflow-hidden">
-      <Navbar />
+    <section id="home" className="relative flex min-h-screen items-center">
+      {/* 90% wide on mobile (5% breathing room each side), 80% on desktop */}
+      <div className="mx-auto grid w-[90%] grid-cols-1 items-center gap-10 pb-16 lg:w-[80%] lg:grid-cols-2 lg:gap-8">
+        <HeroLeft ready={ready} />
+
+        {/* Right half: the 3D canvas goes here in the next step */}
+        <div aria-hidden="true" className="hidden min-h-[60vh] lg:block" />
+      </div>
     </section>
   );
 }
