@@ -2,7 +2,7 @@
 
 /* ---------- Fonts ---------- */
 /* English: Inter */
-@font-face {
+/* @font-face {
   font-family: "Inter";
   font-weight: 400;
   font-style: normal;
@@ -29,7 +29,7 @@
   font-style: normal;
   font-display: swap;
   src: url("/fonts/english/Inter-Bold.woff2") format("woff2");
-}
+} */
 
 /* Khmer: Kantumruy Pro */
 @font-face {
@@ -59,6 +59,27 @@
 
 /* Japanese: Noto Sans JP */
 @font-face {
+  font-family: "Zen Kaku Gothic New";
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/japanese/zen-kaku-gothic-new-v19-japanese-regular.woff2")
+    format("woff2");
+}
+@font-face {
+  font-family: "Zen Kaku Gothic New";
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/japanese/zen-kaku-gothic-new-v19-japanese-500.woff2")
+    format("woff2");
+}
+@font-face {
+  font-family: "Zen Kaku Gothic New";
+  font-weight: 600 700; /* one file serves both since it doesn't have 600 format */
+  font-display: swap;
+  src: url("/fonts/japanese/zen-kaku-gothic-new-v19-japanese-700.woff2")
+    format("woff2");
+}
+/* @font-face {
   font-family: "Noto Sans JP";
   font-weight: 400;
   font-display: swap;
@@ -84,14 +105,12 @@
   font-weight: 700;
   font-display: swap;
   src: url("/fonts/japanese/noto-sans-jp-v57-japanese-700.woff2")
-    format("woff2");
-}
+    format("woff2"); 
+} */
 
 /* ---------- Base + per-language tuning ---------- */
 :root {
-  --font-stack:
-    "Inter", "Kantumruy Pro", "Noto Sans JP", system-ui, -apple-system,
-    "Segoe UI", sans-serif;
+  --font-stack: "Kantumruy Pro", "Zen Kaku Gothic New", system-ui, sans-serif;
   --lh-body: 1.6;
   --lh-heading: 1.15;
   --grid-minor: rgba(30, 60, 110, 0.07);
@@ -106,10 +125,13 @@
 
 html {
   font-family: var(--font-stack);
-  font-size: 16px;
+  font-size: 16px; /* IDENTICAL for en / km / ja: never changes on language switch */
+  -webkit-text-size-adjust: 100%; /* stop mobile browsers auto-inflating text */
+  text-size-adjust: 100%;
+  font-synthesis: none; /* never fake bold/italic */
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  overflow-wrap: anywhere; /* Khmer/Japanese have no spaces: never overflow */
+  overflow-wrap: break-word;
 }
 
 body {
@@ -142,18 +164,16 @@ h4 {
   line-height: var(--lh-heading);
 }
 
-/* Khmer: stacked diacritics need more vertical room, glyphs run small */
+/* Khmer */
 html[lang="km"] {
-  --lh-body: 1.85;
-  --lh-heading: 1.45;
-  font-size: 17px;
+  --lh-body: 1.8;
+  --lh-heading: 1.4;
 }
 
-/* Japanese: full-width glyphs look larger, so scale down slightly */
+/* Japanese */
 html[lang="ja"] {
-  --lh-body: 1.8;
-  --lh-heading: 1.35;
-  font-size: 15.5px;
+  --lh-body: 1.75;
+  --lh-heading: 1.3;
   line-break: strict;
   word-break: normal;
 }
@@ -162,11 +182,6 @@ html[lang="ja"] {
 html[lang="km"] *,
 html[lang="ja"] * {
   letter-spacing: 0 !important;
-}
-
-/* Smooth language switches */
-body {
-  transition: font-size 0.2s ease;
 }
 
 body::before {
