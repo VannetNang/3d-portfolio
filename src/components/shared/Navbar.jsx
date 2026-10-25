@@ -71,8 +71,8 @@ export default function Navbar({ ready = false }) {
   return (
     <header ref={root} className="fixed inset-x-0 top-4 z-50 px-4">
       <div className="relative mx-auto max-w-4xl">
-        {/* ---------- Floating pill ---------- */}
-        <div className="flex items-center justify-between rounded-full border border-ink/5 bg-white/80 px-5 py-2.5 shadow-[0_8px_30px_rgba(27,36,51,0.08)] backdrop-blur-md sm:px-7">
+        {/* ---------- Floating glass pill ---------- */}
+        <div className="flex items-center justify-between rounded-full border border-ink/10 bg-paper/80 px-5 py-2.5 shadow-[0_8px_30px_rgba(20,23,28,0.08)] backdrop-blur-md sm:px-7">
           <a
             href="#home"
             className="nav-item whitespace-nowrap text-lg font-semibold text-sun"
@@ -99,7 +99,7 @@ export default function Navbar({ ready = false }) {
               onClick={() => setMenu((v) => !v)}
               aria-expanded={menu}
               aria-label="Menu"
-              className="nav-item grid size-10 place-items-center rounded-full text-ink/70 hover:bg-ink/5 md:hidden"
+              className="nav-item grid size-10 place-items-center rounded-full text-ink/70 hover:bg-ink/10 md:hidden"
             >
               <Icon name={menu ? "close" : "menu"} size={20} />
             </button>
@@ -114,14 +114,14 @@ export default function Navbar({ ready = false }) {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -8, scale: 0.98 }}
               transition={{ duration: 0.2 }}
-              className="absolute inset-x-0 top-full mt-2 flex flex-col rounded-3xl border border-ink/5 bg-white/90 p-2 shadow-[0_8px_30px_rgba(27,36,51,0.1)] backdrop-blur-md md:hidden"
+              className="absolute inset-x-0 top-full mt-2 flex flex-col rounded-3xl border border-ink/10 bg-paper/95 p-2 shadow-[0_8px_30px_rgba(20,23,28,0.1)] backdrop-blur-md md:hidden"
             >
               {LINKS.map((k) => (
                 <a
                   key={k}
                   href={`#${k}`}
                   onClick={() => setMenu(false)}
-                  className="rounded-2xl px-4 py-3 text-[15px] text-ink/80 hover:bg-ink/5"
+                  className="rounded-2xl px-4 py-3 text-[15px] text-ink/80 hover:bg-ink/10"
                 >
                   {t(`nav.${k}`)}
                 </a>

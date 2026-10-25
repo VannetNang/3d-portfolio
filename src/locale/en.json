@@ -27,6 +27,16 @@
       "code": "Code"
     },
     "cta_projects": "View my work",
-    "cta_contact": "Contact me"
+    "cta_contact": "Contact me",
+    "fig": "Interactive 3D room",
+    "scroll": "Scroll",
+    "location": "Phnom Penh, Cambodia",
+    "season": {
+      "title": "Season",
+      "spring": "Spring",
+      "summer": "Summer",
+      "autumn": "Autumn",
+      "winter": "Winter"
+    }
   }
 }

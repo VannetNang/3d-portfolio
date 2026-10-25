@@ -4,7 +4,7 @@ import Navbar from "@/components/shared/Navbar";
 import Hero from "@/sections/Hero";
 
 export default function App() {
-  const [heroReady, setHeroReady] = useState(true); // loader starts revealing
+  const [heroReady, setHeroReady] = useState(false); // loader starts revealing
   const [introDone, setIntroDone] = useState(false); // loader finished, unmount it
 
   // Lock scroll while the intro plays; release when finished
@@ -18,12 +18,12 @@ export default function App() {
 
   return (
     <>
-      {/* {!introDone && (
+      {!introDone && (
         <IntroLoader
           onReveal={() => setHeroReady(true)}
           onComplete={() => setIntroDone(true)}
         />
-      )} */}
+      )}
 
       <Navbar ready={heroReady} />
 

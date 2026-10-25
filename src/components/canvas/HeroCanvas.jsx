@@ -8,6 +8,8 @@ import {
 } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Center, Float, OrbitControls } from "@react-three/drei";
+import { useTranslation } from "react-i18next";
+import gsap from "gsap";
 import * as THREE from "three";
 import { RoomModel } from "./RoomModel";
 import SeasonParticles from "./SeasonParticles";
@@ -20,21 +22,21 @@ import { DEFAULT_SEASON } from "@/constants/seasons.js";
 const TARGET_SIZE = 4.2;
 
 // FRONT of the room, as the camera's angle around the model (degrees).
-// 45 = the old [6, 6, 6] camera. If the first view shows the back of the walls,
-// calibrate it: set DEBUG_ANGLE = true, drag to the view you like best, read the
-// number in the console, and paste it here. Then set DEBUG_ANGLE back to false.
+// 225 = the front view. If it's ever off-centre, calibrate it: set
+// DEBUG_ANGLE = true, drag to the view you like best, read the number in the
+// console, and paste it here. Then set DEBUG_ANGLE back to false.
 const FRONT_DEG = 225;
 const DEBUG_ANGLE = false;
 
 // How far users can turn left/right from the front before it stops (each way).
-// ~60 keeps the open side in view and never reaches the outside of the walls.
+// Keep it low enough that the outside of the walls never shows.
 const HALF_RANGE_DEG = 50;
 
 // How far users can tilt: 0 = straight down, 90 = level with the floor.
 const POLAR_MIN_DEG = 20;
 const POLAR_MAX_DEG = 80;
 
-// Start camera (same distance/height as the old [6, 6, 6])
+// Start camera distance / height
 const CAM_RADIUS = 9;
 const CAM_POLAR_DEG = 75;
 
@@ -61,8 +63,12 @@ const cameraStart = () => {
   ];
 };
 
-function FitModel({ children }) {
-  const ref = useRef(null);
+/* Centres + scales the model. Also "pops" it whenever the language changes
+   (a quick scale-up with a small turn), like the navbar and hero text do. */
+function FitModel({ children, lang }) {
+  const ref = useRef(null); // measured + auto-scaled
+  const pop = useRef(null); // animated on language change
+  const prevLang = useRef(lang);
   const [scale, setScale] = useState(1);
 
   useLayoutEffect(() => {
@@ -73,9 +79,33 @@ function FitModel({ children }) {
     if (max > 0) setScale(TARGET_SIZE / max);
   }, []);
 
+  // Compare with the previous language (not a "first run" flag), so React
+  // StrictMode's double effect in dev doesn't trigger a pop on page load.
+  useEffect(() => {
+    if (prevLang.current === lang) return;
+    prevLang.current = lang;
+
+    const g = pop.current;
+    if (!g) return;
+    gsap.killTweensOf([g.scale, g.rotation]);
+    gsap.fromTo(
+      g.scale,
+      { x: 0.86, y: 0.86, z: 0.86 },
+      { x: 1, y: 1, z: 1, duration: 0.9, ease: "back.out(1.8)" },
+    );
+    gsap.fromTo(
+      g.rotation,
+      { y: -0.5 },
+      { y: 0, duration: 1.1, ease: "power3.out" },
+    );
+  }, [lang]);
+
   return (
     <group ref={ref} scale={scale}>
-      <Center>{children}</Center>
+      {/* the animated group sits INSIDE the auto-scaled one, so they never fight */}
+      <group ref={pop}>
+        <Center>{children}</Center>
+      </group>
     </group>
   );
 }
@@ -170,6 +200,9 @@ function Controls({ coarse }) {
 }
 
 export default function HeroCanvas({ season = DEFAULT_SEASON }) {
+  const { i18n } = useTranslation();
+  const lang = i18n.resolvedLanguage;
+
   const wrap = useRef(null);
   const [inView, setInView] = useState(true);
 
@@ -199,7 +232,7 @@ export default function HeroCanvas({ season = DEFAULT_SEASON }) {
 
         <Suspense fallback={null}>
           <Float floatIntensity={0.5} rotationIntensity={0.2} speed={1.5}>
-            <FitModel>
+            <FitModel lang={lang}>
               <RoomModel />
             </FitModel>
           </Float>
