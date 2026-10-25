@@ -38,13 +38,17 @@ const COLORS = [
 ];
 
 /* ---------- Type scale ----------
-   Fixed steps (no clamp/vw) and no negative tracking, so en / km / ja all get
-   the same font-size, and line-height comes from --lh-heading. */
+   Fixed steps per breakpoint (no clamp/vw, no negative tracking), so en / km / ja
+   all get the same font-size. Breakpoints follow the layout:
+     base / sm   phones: stacked, text has the full width
+     md          tablets: two columns, text column is narrow  -> steps DOWN
+     lg, xl, 2xl desktop: text column grows again             -> steps up */
 const T = {
-  greeting: "text-lg sm:text-xl text-ink/70",
-  name: "text-5xl sm:text-6xl lg:text-7xl font-semibold leading-[var(--lh-heading)]",
-  role: "text-sm sm:text-base font-mono text-ink/70",
-  headline: "text-3xl sm:text-4xl lg:text-5xl font-medium",
+  greeting: "text-lg sm:text-xl md:text-base lg:text-lg xl:text-xl text-ink/70",
+  name: "text-5xl sm:text-6xl md:text-4xl lg:text-5xl xl:text-6xl font-semibold leading-[var(--lh-heading)]",
+  role: "text-sm sm:text-base md:text-sm lg:text-base font-mono text-ink/70",
+  headline:
+    "text-3xl sm:text-4xl md:text-2xl lg:text-[1.75rem] xl:text-4xl 2xl:text-[2.75rem] font-medium",
 };
 
 export default function HeroLeft({ ready = false }) {
@@ -216,7 +220,7 @@ export default function HeroLeft({ ready = false }) {
               whileHover="hover"
               whileTap="tap"
               transition={spring}
-              className={`relative inline-flex h-14 items-center overflow-hidden rounded-full bg-ink px-7 text-base font-medium text-paper shadow-[0_10px_30px_-10px_rgba(20,23,28,0.35)] ${focusRing}`}
+              className={`relative inline-flex h-14 items-center md:h-12 lg:h-14 overflow-hidden rounded-full bg-ink px-7 text-base font-medium md:px-5 md:text-[15px] lg:px-7 lg:text-base text-paper shadow-[0_10px_30px_-10px_rgba(20,23,28,0.35)] ${focusRing}`}
             >
               <motion.span
                 aria-hidden="true"
@@ -248,7 +252,7 @@ export default function HeroLeft({ ready = false }) {
               whileHover="hover"
               whileTap="tap"
               transition={spring}
-              className={`relative inline-flex h-14 items-center overflow-hidden rounded-full border-2 border-ink bg-paper/60 px-7 text-base font-medium text-ink backdrop-blur-sm ${focusRing}`}
+              className={`relative inline-flex h-14 items-center md:h-12 lg:h-14 overflow-hidden rounded-full border-2 border-ink bg-paper/60 px-7 text-base font-medium md:px-5 md:text-[15px] lg:px-7 lg:text-base text-ink backdrop-blur-sm ${focusRing}`}
             >
               <motion.span
                 aria-hidden="true"

@@ -110,6 +110,16 @@ function FitModel({ children, lang }) {
   );
 }
 
+/* Keeps the room fully visible in any canvas shape. On wide canvases (desktop)
+   it does nothing; on tall/narrow ones (phones, tablet columns) it scales the
+   room down so the sides are never cropped. */
+function Responsive({ children }) {
+  const size = useThree((s) => s.size);
+  const aspect = size.width / size.height;
+  const k = THREE.MathUtils.clamp(aspect / 1.1, 0.5, 1);
+  return <group scale={k}>{children}</group>;
+}
+
 /* Orbit controls limited to the front of the room, with a ping-pong idle sweep */
 function Controls({ coarse }) {
   const ref = useRef(null);
@@ -220,29 +230,35 @@ export default function HeroCanvas({ season = DEFAULT_SEASON }) {
   );
 
   return (
-    <div ref={wrap} className="h-full w-full">
-      <Canvas
-        frameloop={inView ? "always" : "never"}
-        camera={{ position: cameraStart(), fov: 40 }}
-        dpr={[1, 1.75]}
-        gl={{ alpha: true, antialias: true }} // transparent: the paper grid shows through
-      >
-        <ambientLight intensity={1.2} />
-        <directionalLight position={[5, 8, 5]} intensity={1.5} />
+    <div ref={wrap} className="relative h-full w-full min-w-0">
+      {/* absolute: the canvas's pixel size must never push the layout wider,
+          otherwise its column refuses to shrink when the window gets narrower */}
+      <div className="absolute inset-0">
+        <Canvas
+          frameloop={inView ? "always" : "never"}
+          camera={{ position: cameraStart(), fov: 40 }}
+          dpr={[1, 1.75]}
+          gl={{ alpha: true, antialias: true }} // transparent: the paper grid shows through
+        >
+          <ambientLight intensity={1.2} />
+          <directionalLight position={[5, 8, 5]} intensity={1.5} />
 
-        <Suspense fallback={null}>
-          <Float floatIntensity={0.5} rotationIntensity={0.2} speed={1.5}>
-            <FitModel lang={lang}>
-              <RoomModel />
-            </FitModel>
-          </Float>
+          <Suspense fallback={null}>
+            <Responsive>
+              <Float floatIntensity={0.5} rotationIntensity={0.2} speed={1.5}>
+                <FitModel lang={lang}>
+                  <RoomModel />
+                </FitModel>
+              </Float>
+            </Responsive>
 
-          {/* outside <Float> so the particles don't bob with the room */}
-          <SeasonParticles season={season} intensity={coarse ? 0.6 : 1} />
-        </Suspense>
+            {/* outside <Float> so the particles don't bob with the room */}
+            <SeasonParticles season={season} intensity={coarse ? 0.6 : 1} />
+          </Suspense>
 
-        <Controls coarse={coarse} />
-      </Canvas>
+          <Controls coarse={coarse} />
+        </Canvas>
+      </div>
     </div>
   );
 }

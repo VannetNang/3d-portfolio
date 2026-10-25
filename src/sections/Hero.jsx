@@ -120,13 +120,18 @@ export default function Hero({ ready = false }) {
         ポートフォリオ — {new Date().getFullYear()}
       </p>
 
-      {/* 90% wide on mobile (5% breathing room each side), 80% on desktop */}
-      <div className="mx-auto grid w-[90%] grid-cols-1 items-center gap-16 pb-24 xl:w-[80%] xl:grid-cols-[4fr_6fr] xl:gap-6 pt-32 xl:pt-20">
-        {/* LEFT: text, on top on mobile */}
+      {/* Content width: 90% up to desktop, 80% from `lg`.
+          Layout:  < md (phones)   stacked: text on top, 3D room below
+                   md (tablets)    two columns, 50 / 50
+                   lg and up       two columns, 40 / 60
+          `minmax(0, ...)` + `min-w-0` matter: a plain `4fr` column can never get
+          narrower than its content, and the 3D canvas counts as content. */}
+      <div className="mx-auto grid w-[90%] grid-cols-1 items-center gap-24 pb-24 pt-32 md:grid-cols-2 md:gap-6 2xl:w-[80%] 2xl:grid-cols-[minmax(0,4fr)_minmax(0,6fr)] md:pt-0 lg:pt-28">
+        {/* LEFT: text */}
         <HeroLeft ready={ready} />
 
-        {/* RIGHT: 3D room, below the text on mobile */}
-        <div className="hero-right relative h-[60vh] min-h-90 w-full lg:h-[75vh]">
+        {/* RIGHT: 3D room */}
+        <div className="hero-right relative h-[55vh] min-h-90 w-full min-w-0 md:h-[60vh] lg:h-[75vh]">
           <HeroCanvas season={season} />
 
           {/* Viewfinder frame: four corner brackets */}
@@ -152,8 +157,9 @@ export default function Hero({ ready = false }) {
             />
           </div>
 
-          {/* Figure caption, like a drawing sheet */}
-          <p className="hero-detail hero-lang invisible absolute bottom-3 left-4 hidden font-mono text-xs text-ink/60 opacity-0 sm:block">
+          {/* Figure caption, like a drawing sheet.
+              Shown from xl up: on narrower canvases it would collide with the season switcher. */}
+          <p className="hero-detail hero-lang invisible absolute bottom-3 left-4 font-mono text-xs text-ink/60 opacity-0 hidden xl:block">
             <span className="mr-2 text-sun">FIG. 01</span>
             {t("hero.fig")}
           </p>
