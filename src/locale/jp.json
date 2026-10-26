@@ -38,5 +38,20 @@
       "autumn": "秋",
       "winter": "冬"
     }
+  },
+  "stats": {
+    "eyebrow": "数字で見る",
+    "years": {
+      "label": "開発の年数",
+      "sub": "仕事とインターンの経験"
+    },
+    "projects": {
+      "label": "フルスタックのプロジェクト",
+      "sub": "ウェブアプリ、PWA、API"
+    },
+    "latency": {
+      "label": "APIの速さの目標",
+      "sub": "DBクエリの改善とRedisキャッシュ"
+    }
   }
 }

@@ -94,6 +94,10 @@ body {
   color: var(--color-ink);
 }
 
+::-webkit-scrollbar {
+  display: none;
+}
+
 body,
 .paper-grid {
   background-color: var(--color-paper);

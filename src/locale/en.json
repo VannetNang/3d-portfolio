@@ -38,5 +38,20 @@
       "autumn": "Autumn",
       "winter": "Winter"
     }
+  },
+  "stats": {
+    "eyebrow": "By the numbers",
+    "years": {
+      "label": "Years Building",
+      "sub": "Production & Internship Mileage"
+    },
+    "projects": {
+      "label": "Full-Stack Projects",
+      "sub": "Dynamic Web Apps, PWAs & APIs"
+    },
+    "latency": {
+      "label": "Target API Latency",
+      "sub": "DB Query Optimization & Redis Caching"
+    }
   }
 }
