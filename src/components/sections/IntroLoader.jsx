@@ -5,8 +5,13 @@ import { useGSAP } from "@gsap/react";
 
 gsap.registerPlugin(useGSAP);
 
-const INK = "#1b2433";
-const SUN = "#e2402a";
+/* Palette (same values as the @theme tokens in the CSS).
+   Taken from the 3D room: walls, wood, window, plants. */
+const INK = "#14171c"; // sumi black
+const SUN = "#e0391d"; // 朱 shu, main accent
+const RURI = "#1e50a2"; // 瑠璃 lapis blue
+const TOKIWA = "#1b7a4b"; // 常磐 evergreen
+const YAMABUKI = "#e8a200"; // 山吹 gold
 
 // pathLength="1" makes dasharray/offset of 1 work for any shape
 const hidden = { strokeDasharray: 1, strokeDashoffset: 1 };
@@ -14,6 +19,7 @@ const hidden = { strokeDasharray: 1, strokeDashoffset: 1 };
 /* ------------------------------------------------------------------
    Edge-to-edge waves. Every path starts at x = 0 and ends at x = W,
    so the drawing always runs from the left edge to the right edge.
+   One wave per palette colour; the orange one carries the pen tip.
 ------------------------------------------------------------------ */
 const W = 1440;
 const H = 240;
@@ -28,10 +34,10 @@ const wave = (amp, freq, phase) => {
 };
 
 const WAVES = [
-  { d: wave(60, 1.1, 4.0), w: 1, o: 0.3 },
-  { d: wave(48, 2.2, 0), w: 1.8, o: 1 },
-  { d: wave(36, 3.4, 1.3), w: 1.2, o: 0.5 },
-  { d: wave(26, 1.5, 2.6), w: 2.4, o: 1, sun: true, head: true },
+  { d: wave(60, 1.1, 4.0), w: 2, o: 0.9, c: YAMABUKI },
+  { d: wave(48, 2.2, 0), w: 2.2, o: 1, c: RURI },
+  { d: wave(36, 3.4, 1.3), w: 2, o: 0.9, c: TOKIWA },
+  { d: wave(26, 1.5, 2.6), w: 2.8, o: 1, c: SUN, head: true },
 ];
 
 // Ruler along the bottom edge: small tick every 12px, tall tick every 60px
@@ -41,6 +47,9 @@ const TICKS = {
   backgroundPosition: "0 100%, 0 100%",
   backgroundRepeat: "repeat-x",
 };
+
+// Progress bar: one flat vermilion line, like a ruled stamp
+const BAR = { backgroundColor: SUN };
 
 // Split by grapheme so Khmer/Japanese clusters are never torn apart
 const split = (str) =>
@@ -115,7 +124,7 @@ export default function IntroLoader({ onComplete, onReveal }) {
         T0 + 0.1,
       );
 
-      // The vermilion wave carries a glowing "pen tip" along its path
+      // The orange wave carries a glowing "pen tip" along its path
       const path = q(".wave-head");
       const dot = q(".head");
       const band = q(".band");
@@ -152,7 +161,7 @@ export default function IntroLoader({ onComplete, onReveal }) {
       tl.to(".sun", { scale: 1, duration: 0.9, ease: "back.out(1.7)" }, 1.0);
       gsap.to(".orbit", { rotation: 240, duration: 3.8, ease: "none" });
 
-      // ---------- 4. Giant headline: ink + red echo that slides into register ----------
+      // ---------- 4. Giant headline: ink + blue echo that slides into register ----------
       tl.to(
         ".char",
         {
@@ -240,8 +249,8 @@ export default function IntroLoader({ onComplete, onReveal }) {
       {/* The sheet: same grid paper as the whole site, so the swipe reveals matching paper */}
       <div className="sheet paper-grid absolute inset-0 overflow-hidden text-ink">
         {/* margin guides + top rule (all drawn on load) */}
-        <div className="vguide absolute inset-y-0 left-[5vw] w-px bg-ink/25" />
-        <div className="vguide absolute inset-y-0 right-[5vw] w-px bg-ink/25" />
+        <div className="vguide absolute inset-y-0 left-[5vw] w-px bg-ink/20" />
+        <div className="vguide absolute inset-y-0 right-[5vw] w-px bg-ink/20" />
         <div className="rule absolute inset-x-0 top-[9vh] h-px bg-ink/40" />
 
         <div className="fade absolute left-[5vw] top-[3vh] flex items-center gap-2 pl-3 text-sm">
@@ -259,7 +268,7 @@ export default function IntroLoader({ onComplete, onReveal }) {
               className="orbit absolute inset-0 h-full w-full"
               fill="none"
               stroke={INK}
-              strokeWidth="0.4"
+              strokeWidth="0.5"
               strokeDasharray="1.5 2.5"
               aria-hidden="true"
             >
@@ -283,7 +292,7 @@ export default function IntroLoader({ onComplete, onReveal }) {
                 pathLength="1"
                 strokeWidth={s.w}
                 strokeOpacity={s.o}
-                stroke={s.sun ? SUN : INK}
+                stroke={s.c}
                 style={hidden}
               />
             ))}
@@ -292,7 +301,7 @@ export default function IntroLoader({ onComplete, onReveal }) {
           <div
             aria-hidden="true"
             className="head absolute left-0 top-0 -ml-2 -mt-2 size-4 rounded-full bg-sun"
-            style={{ boxShadow: "0 0 0 6px rgba(226,64,42,.18)" }}
+            style={{ boxShadow: "0 0 0 6px rgba(224,57,29,.15)" }}
           />
         </div>
 
@@ -336,7 +345,7 @@ export default function IntroLoader({ onComplete, onReveal }) {
           style={TICKS}
           aria-hidden="true"
         />
-        <div className="bar absolute inset-x-0 bottom-0 h-0.75 bg-sun" />
+        <div className="bar absolute inset-x-0 bottom-0 h-0.75" style={BAR} />
       </div>
     </div>
   );
