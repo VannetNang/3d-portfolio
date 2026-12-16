@@ -4,7 +4,8 @@
     "about": "私について",
     "projects": "プロジェクト",
     "experience": "実務経験",
-    "contact": "お問い合わせ"
+    "contact": "お問い合わせ",
+    "menu": "メニュー"
   },
   "intro": {
     "welcome": "こんにちは",
@@ -31,6 +32,7 @@
     "fig": "さわれる3Dの部屋",
     "scroll": "スクロール",
     "location": "カンボジア、プノンペン",
+    "techStack": "技術スタック",
     "season": {
       "title": "季節",
       "spring": "春",
@@ -52,6 +54,49 @@
     "latency": {
       "label": "APIの速さの目標",
       "sub": "DBクエリの改善とRedisキャッシュ"
+    }
+  },
+  "projects": {
+    "label": "選んだ作品",
+    "title": "注目のプロジェクト",
+    "intro": "データベースから画面まで、私が作った3つの成果物。",
+    "features": "主な機能",
+    "stack": "使用技術",
+    "view_source": "ソースを見る",
+    "preview": "プレビュー",
+    "items": {
+      "onlineShopping": {
+        "kind": "MERNフルスタックECアプリ",
+        "description": "在庫管理用の管理画面と、商品閲覧・カート・Stripe決済・注文追跡ができる使いやすいストアフロントを備えたMERNスタックのアプリです。",
+        "features": [
+          "JWT認証とbcryptによるセキュリティ",
+          "カートとStripe決済の連携",
+          "CloudinaryとMulterによる画像アップロード",
+          "権限別の管理画面（CRUD）"
+        ]
+      },
+      "courseManagement": {
+        "kind": "CMSバックエンドAPI",
+        "description": "コース・受講登録・レッスン・売上分析・安全なBakong決済を管理する高性能なREST APIです。フロントエンド担当のパートナーと共同で開発しました。",
+        "features": [
+          "JWTによるルート保護",
+          "コースとレッスンのCRUD",
+          "受講生の進捗管理",
+          "売上レポート用エンドポイント",
+          "対話型Swaggerドキュメント（/api-docs）"
+        ]
+      },
+      "posSystem": {
+        "kind": "Laravel APIとKHQRエンジン",
+        "description": "在庫CRUD、ステートフル認証、デバイス間カート処理、自動価格計算、Bakong KHQR決済を備えたLaravelバックエンドAPIです。管理画面も用意しています。",
+        "features": [
+          "Sanctumによるステートフル認証",
+          "バックエンド主導のカート処理",
+          "注文の自動計算",
+          "Bakong KHQR決済のネイティブ生成",
+          "整理されたサービスクラス設計"
+        ]
+      }
     }
   }
 }

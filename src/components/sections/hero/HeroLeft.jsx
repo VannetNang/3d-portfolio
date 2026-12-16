@@ -280,7 +280,7 @@ export default function HeroLeft({ ready = false }) {
 
         {/* Tech row, closed off with a hairline so the block feels finished */}
         <ul
-          aria-label="Tech stack"
+          aria-label={t("hero.techStack")}
           className="hl-item hl-bottom flex w-full max-w-md flex-wrap items-center gap-x-3 gap-y-1 border-t border-ink/10 pt-5 font-mono text-sm text-ink/65"
         >
           {TECH_STACK.map((tech, i) => (

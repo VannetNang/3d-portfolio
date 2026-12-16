@@ -4,7 +4,8 @@
     "about": "About",
     "projects": "Projects",
     "experience": "Experience",
-    "contact": "Contact"
+    "contact": "Contact",
+    "menu": "Menu"
   },
   "intro": {
     "welcome": "Welcome",
@@ -31,6 +32,7 @@
     "fig": "Interactive 3D room",
     "scroll": "Scroll",
     "location": "Phnom Penh, Cambodia",
+    "techStack": "Tech stack",
     "season": {
       "title": "Season",
       "spring": "Spring",
@@ -52,6 +54,49 @@
     "latency": {
       "label": "Target API Latency",
       "sub": "DB Query Optimization & Redis Caching"
+    }
+  },
+  "projects": {
+    "label": "Selected work",
+    "title": "Featured Projects",
+    "intro": "Three things I built, from the database to the interface.",
+    "features": "Key features",
+    "stack": "Tech stack",
+    "view_source": "View Source",
+    "preview": "Preview",
+    "items": {
+      "onlineShopping": {
+        "kind": "Full-Stack MERN E-Commerce App",
+        "description": "A robust MERN stack application with an admin dashboard for inventory management and a friendly storefront for browsing, cart management, Stripe checkout and order tracking.",
+        "features": [
+          "JWT auth & bcrypt security",
+          "Cart & Stripe checkout integration",
+          "Image upload via Cloudinary & Multer",
+          "Role-based admin dashboard (CRUD)"
+        ]
+      },
+      "courseManagement": {
+        "kind": "CMS Backend API",
+        "description": "A decoupled, high-performance backend REST API for managing courses, student enrollments, lessons, sales analytics and secure Bakong payments. Built in collaboration with a frontend partner.",
+        "features": [
+          "JWT-based route protection",
+          "Course & lesson CRUD",
+          "Student progress tracking",
+          "Sales reporting endpoints",
+          "Interactive Swagger docs (/api-docs)"
+        ]
+      },
+      "posSystem": {
+        "kind": "Laravel API & KHQR Engine",
+        "description": "A robust Laravel backend API handling inventory CRUD, stateful authentication, cross-device cart logic, automated pricing and native Bakong KHQR payments, paired with an admin dashboard.",
+        "features": [
+          "Stateful Sanctum authentication",
+          "Backend-driven cart engine",
+          "Automated order calculations",
+          "Native Bakong KHQR payment generation",
+          "Clean service-class architecture"
+        ]
+      }
     }
   }
 }

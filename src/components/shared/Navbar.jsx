@@ -98,7 +98,7 @@ export default function Navbar({ ready = false }) {
               type="button"
               onClick={() => setMenu((v) => !v)}
               aria-expanded={menu}
-              aria-label="Menu"
+              aria-label={t("nav.menu")}
               className="nav-item grid size-10 place-items-center rounded-full text-ink/70 hover:bg-ink/10 md:hidden"
             >
               <Icon name={menu ? "close" : "menu"} size={20} />
