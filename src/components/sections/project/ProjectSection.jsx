@@ -84,7 +84,7 @@ function ProjectRow({ project, index, total }) {
               >
                 <span
                   aria-hidden="true"
-                  className="mt-[0.6em] size-1.5 shrink-0 rounded-[2px]"
+                  className="mt-[0.6em] size-1.5 shrink-0 rounded-xs"
                   style={{ backgroundColor: accent }}
                 />
                 {f}
@@ -144,22 +144,35 @@ function ProjectRow({ project, index, total }) {
       <div
         className={`pj-mock relative min-w-0 ${infoLeft ? "" : "md:order-1"}`}
       >
-        {/* tinted panel behind the laptop, in the project's colour */}
-        <div
-          aria-hidden="true"
-          className="absolute -inset-x-[3%] -inset-y-[8%] rounded-[2rem]"
-          style={{
-            backgroundColor:
-              "color-mix(in srgb, var(--accent) 9%, transparent)",
-          }}
-        />
-        <div className="relative px-[3%] py-[6%]">
-          <LaptopMockup
-            src={image}
-            alt={`${title} preview`}
-            label={title}
-            accent={accent}
-          />
+        <div className="mx-auto w-full lg:w-[84%]">
+          {primaryUrl ? (
+            <motion.a
+              href={primaryUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${title} — ${
+                isVideoOnly ? t("projects.video_demo") : t("projects.live_demo")
+              }`}
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.99 }}
+              transition={spring}
+              className={`block cursor-pointer rounded-2xl ${focusRing}`}
+            >
+              <LaptopMockup
+                src={image}
+                alt={`${title} preview`}
+                label={title}
+                accent={accent}
+              />
+            </motion.a>
+          ) : (
+            <LaptopMockup
+              src={image}
+              alt={`${title} preview`}
+              label={title}
+              accent={accent}
+            />
+          )}
         </div>
       </div>
     </article>

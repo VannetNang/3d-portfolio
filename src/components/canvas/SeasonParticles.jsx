@@ -102,9 +102,11 @@ export default function SeasonParticles({
   }, [cfg, intensity]);
 
   useFrame((state, delta) => {
+    if (!geo.current) return;
     const dt = Math.min(delta, 0.05); // no jumps after tab switches
     const t = state.clock.elapsedTime;
-    const { n, pos, vel, phase, hz } = data;
+    const pos = geo.current.attributes.position.array;
+    const { n, vel, phase, hz } = data;
 
     for (let i = 0; i < n; i++) {
       const k = i * 3;
@@ -131,7 +133,7 @@ export default function SeasonParticles({
       else if (pos[k + 2] < -BOX.z) pos[k + 2] = BOX.z;
     }
 
-    if (geo.current) geo.current.attributes.position.needsUpdate = true;
+    geo.current.attributes.position.needsUpdate = true;
   });
 
   return (

@@ -126,7 +126,6 @@ function Controls({ coarse }) {
   const gl = useThree((s) => s.gl);
   const dir = useRef(1); // +1 = sweeping toward the right limit, -1 = toward the left
   const timer = useRef(null);
-  const touchSet = useRef(false);
 
   const front = rad(FRONT_DEG);
   const half = rad(HALF_RANGE_DEG);
@@ -134,15 +133,15 @@ function Controls({ coarse }) {
 
   useEffect(() => () => clearTimeout(timer.current), []);
 
+  // Touch: let vertical swipes scroll the page; horizontal drags still turn the room
+  useEffect(() => {
+    if (!coarse) return;
+    gl.domElement.style.setProperty("touch-action", "pan-y");
+  }, [coarse, gl]);
+
   useFrame(() => {
     const c = ref.current;
     if (!c) return;
-
-    // Touch: let vertical swipes scroll the page; horizontal drags still turn the room
-    if (coarse && !touchSet.current) {
-      gl.domElement.style.touchAction = "pan-y";
-      touchSet.current = true;
-    }
 
     if (!c.autoRotate) return;
 

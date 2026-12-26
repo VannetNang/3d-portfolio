@@ -9,7 +9,7 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 function ExperienceItem({ exp }) {
   const { t } = useTranslation();
-  const { key, logo, previewImage, company, accent, tech } = exp;
+  const { key, logo, previewImage, company, mapUrl, accent, tech } = exp;
 
   const role = t(`experience.items.${key}.role`);
   const period = t(`experience.items.${key}.period`);
@@ -28,19 +28,39 @@ function ExperienceItem({ exp }) {
     >
       {/* Left column: bigger circular logo sitting on the vertical timeline rail */}
       <div className="relative flex justify-center pt-0">
-        <div
-          className="exp-logo relative z-10 flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-full border border-ink/15 bg-white p-2 shadow-sm sm:size-24"
-          style={{
-            boxShadow: "0 0 0 6px var(--color-paper, #f7f5f0)",
-          }}
-        >
-          <img
-            src={logo}
-            alt={`${company} logo`}
-            className="size-full rounded-full object-contain"
-            loading="lazy"
-          />
-        </div>
+        {mapUrl ? (
+          <a
+            href={mapUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`View ${company} on Google Maps`}
+            className="exp-logo relative z-10 flex size-20 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-full border border-ink/15 bg-white p-2 shadow-sm transition-transform duration-200 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sun sm:size-24"
+            style={{
+              boxShadow: "0 0 0 6px var(--color-paper, #f7f5f0)",
+            }}
+          >
+            <img
+              src={logo}
+              alt={`${company} logo`}
+              className="size-full rounded-full object-contain"
+              loading="lazy"
+            />
+          </a>
+        ) : (
+          <div
+            className="exp-logo relative z-10 flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-full border border-ink/15 bg-white p-2 shadow-sm sm:size-24"
+            style={{
+              boxShadow: "0 0 0 6px var(--color-paper, #f7f5f0)",
+            }}
+          >
+            <img
+              src={logo}
+              alt={`${company} logo`}
+              className="size-full rounded-full object-contain"
+              loading="lazy"
+            />
+          </div>
+        )}
       </div>
 
       {/* Right side: balanced 2-column grid (Text LEFT, Company/Work Image RIGHT) */}
@@ -87,7 +107,7 @@ function ExperienceItem({ exp }) {
                 >
                   <span
                     aria-hidden="true"
-                    className="mt-[0.6em] size-1.5 shrink-0 rounded-[2px]"
+                    className="mt-[0.6em] size-1.5 shrink-0 rounded-xs"
                     style={{ backgroundColor: accent }}
                   />
                   <span>{item}</span>
@@ -109,41 +129,85 @@ function ExperienceItem({ exp }) {
         </div>
 
         {/* Company / Work Preview Image */}
-        <div className="exp-image relative overflow-hidden rounded-2xl border border-ink/10 bg-white/60 shadow-sm lg:sticky lg:top-28">
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 opacity-10"
-            style={{ backgroundColor: accent }}
-          />
-          <div className="relative aspect-[4/3] w-full overflow-hidden">
-            {previewImage ? (
-              <img
-                src={previewImage}
-                alt={`${company} work preview`}
-                className="size-full object-cover transition-transform duration-500 hover:scale-105"
-                loading="lazy"
-                onError={(e) => {
-                  e.currentTarget.style.display = "none";
-                }}
-              />
-            ) : (
-              <div className="flex size-full items-center justify-center p-8">
-                <img
-                  src={logo}
-                  alt={company}
-                  className="max-h-24 w-auto object-contain opacity-80"
-                />
-              </div>
-            )}
-          </div>
-          <div className="flex items-center justify-between border-t border-ink/10 bg-paper/60 px-4 py-2.5 font-mono text-xs text-ink/65">
-            <span>{company}</span>
-            <span
-              className="size-2 rounded-full"
+        {mapUrl ? (
+          <a
+            href={mapUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`View ${company} on Google Maps`}
+            className="exp-image relative block cursor-pointer overflow-hidden rounded-2xl border border-ink/10 bg-white/60 shadow-sm transition-transform duration-200 hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sun lg:sticky lg:top-28"
+          >
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 opacity-10"
               style={{ backgroundColor: accent }}
             />
+            <div className="relative aspect-4/3 w-full overflow-hidden">
+              {previewImage ? (
+                <img
+                  src={previewImage}
+                  alt={`${company} work preview`}
+                  className="size-full object-cover transition-transform duration-500 hover:scale-105"
+                  loading="lazy"
+                  onError={(e) => {
+                    e.currentTarget.style.display = "none";
+                  }}
+                />
+              ) : (
+                <div className="flex size-full items-center justify-center p-8">
+                  <img
+                    src={logo}
+                    alt={company}
+                    className="max-h-24 w-auto object-contain opacity-80"
+                  />
+                </div>
+              )}
+            </div>
+            <div className="flex items-center justify-between border-t border-ink/10 bg-paper/60 px-4 py-2.5 font-mono text-xs text-ink/65">
+              <span>{company}</span>
+              <span
+                className="size-2 rounded-full"
+                style={{ backgroundColor: accent }}
+              />
+            </div>
+          </a>
+        ) : (
+          <div className="exp-image relative overflow-hidden rounded-2xl border border-ink/10 bg-white/60 shadow-sm lg:sticky lg:top-28">
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 opacity-10"
+              style={{ backgroundColor: accent }}
+            />
+            <div className="relative aspect-4/3 w-full overflow-hidden">
+              {previewImage ? (
+                <img
+                  src={previewImage}
+                  alt={`${company} work preview`}
+                  className="size-full object-cover transition-transform duration-500 hover:scale-105"
+                  loading="lazy"
+                  onError={(e) => {
+                    e.currentTarget.style.display = "none";
+                  }}
+                />
+              ) : (
+                <div className="flex size-full items-center justify-center p-8">
+                  <img
+                    src={logo}
+                    alt={company}
+                    className="max-h-24 w-auto object-contain opacity-80"
+                  />
+                </div>
+              )}
+            </div>
+            <div className="flex items-center justify-between border-t border-ink/10 bg-paper/60 px-4 py-2.5 font-mono text-xs text-ink/65">
+              <span>{company}</span>
+              <span
+                className="size-2 rounded-full"
+                style={{ backgroundColor: accent }}
+              />
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </article>
   );
@@ -286,12 +350,12 @@ export default function ExperienceSection({ ready = true }) {
           {/* Static subtle track behind the logos */}
           <div
             aria-hidden="true"
-            className="absolute bottom-4 left-[2.5rem] top-2 w-0.5 -translate-x-1/2 bg-ink/10 sm:left-[3rem]"
+            className="absolute bottom-4 left-10 top-2 w-0.5 -translate-x-1/2 bg-ink/10 sm:left-12"
           />
           {/* Animated gradient fill drawn smoothly on scroll */}
           <div
             aria-hidden="true"
-            className="exp-line-fill absolute bottom-4 left-[2.5rem] top-2 w-0.5 -translate-x-1/2 sm:left-[3rem]"
+            className="exp-line-fill absolute bottom-4 left-10 top-2 w-0.5 -translate-x-1/2 sm:left-12"
             style={{
               background:
                 "linear-gradient(to bottom, var(--color-sun), var(--color-ruri))",
