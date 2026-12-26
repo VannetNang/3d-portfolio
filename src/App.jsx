@@ -4,6 +4,7 @@ import Navbar from "@/components/shared/Navbar";
 import Footer from "@/components/shared/Footer";
 import Hero from "@/components/sections/hero/Hero";
 import Stats from "@/components/sections/Stats";
+import SkillsSection from "./components/sections/skills/SkillsSection";
 import ProjectsSection from "./components/sections/project/ProjectSection";
 import ExperienceSection from "./components/sections/experience/ExperienceSection";
 import ContactSection from "./components/sections/contact/ContactSection";
@@ -37,6 +38,8 @@ export default function App() {
         <Hero ready={heroReady} />
 
         <Stats />
+
+        <SkillsSection ready={heroReady} />
 
         <ProjectsSection />
 
