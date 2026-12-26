@@ -1,8 +1,7 @@
-import React from "react";
 import { useGLTF } from "@react-three/drei";
 
 export function RoomModel(props) {
-  const { nodes, materials } = useGLTF("/models/scene-transformed.glb");
+  const { nodes, materials } = useGLTF("/models/hero/scene-transformed.glb");
 
   return (
     <group {...props} dispose={null}>
@@ -36,4 +35,4 @@ export function RoomModel(props) {
   );
 }
 
-useGLTF.preload("/models/scene-transformed.glb");
+useGLTF.preload("/models/hero/scene-transformed.glb");

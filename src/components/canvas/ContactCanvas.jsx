@@ -9,7 +9,7 @@ import {
 } from "@react-three/drei";
 
 function OfficeDiorama() {
-  const { scene } = useGLTF("/models/contact-office.glb");
+  const { scene } = useGLTF("/models/contact/contact-office.glb");
   const group = useRef(null);
 
   useFrame((state) => {
@@ -29,7 +29,7 @@ function OfficeDiorama() {
   );
 }
 
-useGLTF.preload("/models/contact-office.glb");
+useGLTF.preload("/models/contact/contact-office.glb");
 
 export default function ContactCanvas() {
   return (
