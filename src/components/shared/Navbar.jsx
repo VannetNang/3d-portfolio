@@ -7,7 +7,7 @@ import Icon from "./Icon";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { warmFonts } from "../../utils/i18n";
 
-const LINKS = ["home", "projects", "experience", "contact"];
+const LINKS = ["home", "skills", "projects", "experience", "contact"];
 
 export default function Navbar({ ready = false }) {
   const { t, i18n } = useTranslation();

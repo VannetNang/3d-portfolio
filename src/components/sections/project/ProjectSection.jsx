@@ -144,19 +144,16 @@ function ProjectRow({ project, index, total }) {
       <div
         className={`pj-mock relative min-w-0 ${infoLeft ? "" : "md:order-1"}`}
       >
-        <div className="mx-auto w-full lg:w-[84%]">
+        <div className="mx-auto w-[92%] sm:w-[88%]">
           {primaryUrl ? (
-            <motion.a
+            <a
               href={primaryUrl}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${title} — ${
                 isVideoOnly ? t("projects.video_demo") : t("projects.live_demo")
               }`}
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.99 }}
-              transition={spring}
-              className={`block cursor-pointer rounded-2xl ${focusRing}`}
+              className={`group block cursor-pointer rounded-2xl ${focusRing}`}
             >
               <LaptopMockup
                 src={image}
@@ -164,14 +161,16 @@ function ProjectRow({ project, index, total }) {
                 label={title}
                 accent={accent}
               />
-            </motion.a>
+            </a>
           ) : (
-            <LaptopMockup
-              src={image}
-              alt={`${title} preview`}
-              label={title}
-              accent={accent}
-            />
+            <div className="group">
+              <LaptopMockup
+                src={image}
+                alt={`${title} preview`}
+                label={title}
+                accent={accent}
+              />
+            </div>
           )}
         </div>
       </div>
@@ -193,9 +192,12 @@ export default function ProjectsSection({ ready = true }) {
      - scrolling back up    -> "play" again, and so on.
      toggleActions order is: onEnter  onLeave  onEnterBack  onLeaveBack.
      Re-created on language change, so the section re-animates like the rest of the site. */
-  useGSAP(
-    () => {
-      const q = gsap.utils.selector(root.current);
+  useEffect(() => {
+    const scopeEl = root.current;
+    if (!scopeEl) return undefined;
+
+    const ctx = gsap.context(() => {
+      const q = gsap.utils.selector(scopeEl);
       const mm = gsap.matchMedia();
 
       mm.add(
@@ -203,84 +205,92 @@ export default function ProjectsSection({ ready = true }) {
           wide: "(min-width: 768px)",
           reduce: "(prefers-reduced-motion: reduce)",
         },
-        (ctx) => {
-          const { wide, reduce } = ctx.conditions;
-          if (reduce) return; // leave everything visible and still
+        (mCtx) => {
+          const { wide, reduce } = mCtx.conditions;
+          if (reduce) return;
 
-          const off = wide ? 70 : 0; // sideways travel (none on phones: no horizontal overflow)
-          const toggleActions = "play reverse play reverse";
+          const off = wide ? 50 : 0; // no sideways travel on phones
 
           // Section heading
           gsap.from(q(".pj-head > *"), {
             autoAlpha: 0,
-            y: 40,
-            duration: 0.8,
-            stagger: 0.12,
+            y: 36,
+            duration: 0.75,
+            stagger: 0.1,
             ease: "power3.out",
+            force3D: true,
+            clearProps: "transform",
             scrollTrigger: {
               trigger: q(".pj-head")[0],
-              start: "top 85%",
-              end: "bottom 15%",
-              toggleActions,
+              start: "top 88%",
+              once: true,
+              invalidateOnRefresh: true,
             },
           });
 
-          // Project rows
+          // Project rows — play cleanly once to prevent reverse/double-flicker
           q(".pj-row").forEach((row) => {
             const r = gsap.utils.selector(row);
-            // direction the INFO comes from: left side -> from the left
             const dir = row.dataset.info === "left" ? -1 : 1;
 
-            // The lid hinges at its bottom edge, in 3D
             gsap.set(r(".lm-lid"), {
               transformPerspective: 1400,
               transformOrigin: "50% 100%",
+              force3D: true,
             });
 
             gsap
               .timeline({
-                defaults: { ease: "power3.out" },
+                defaults: { ease: "power3.out", force3D: true },
                 scrollTrigger: {
                   trigger: row,
-                  start: "top 80%",
-                  end: "bottom 20%",
-                  toggleActions,
+                  start: "top 84%",
+                  once: true,
+                  invalidateOnRefresh: true,
                 },
               })
               .from(r(".pj-item"), {
                 autoAlpha: 0,
                 x: dir * off,
-                y: 30,
-                duration: 0.9,
-                stagger: 0.1,
+                y: 26,
+                duration: 0.75,
+                stagger: 0.08,
+                clearProps: "transform",
               })
               .from(
                 r(".pj-mock"),
                 {
                   autoAlpha: 0,
                   x: -dir * off,
-                  y: 50,
-                  scale: 0.95,
-                  duration: 1.1,
+                  y: 40,
+                  scale: 0.96,
+                  duration: 0.9,
+                  clearProps: "transform",
                 },
-                0.1,
+                0.08,
               )
-              .from(r(".lm-lid"), { rotateX: -82, duration: 1.1 }, 0.35)
-              .from(r(".lm-screen"), { autoAlpha: 0, duration: 0.6 }, 0.9);
+              .from(r(".lm-lid"), { rotateX: -72, duration: 0.95 }, 0.25)
+              .from(r(".lm-screen"), { autoAlpha: 0, duration: 0.5 }, 0.7);
           });
         },
       );
 
       return () => mm.revert();
-    },
-    { scope: root, dependencies: [lang], revertOnUpdate: true },
-  );
+    }, scopeEl);
 
-  // Positions depend on layout: re-measure once the intro is over and fonts have loaded
+    return () => ctx.revert();
+  }, [lang]);
+
+  // Re-measure trigger positions once after fonts/layout settle
   useEffect(() => {
-    if (!ready) return;
-    ScrollTrigger.refresh();
-    document.fonts?.ready.then(() => ScrollTrigger.refresh());
+    if (!ready) return undefined;
+    let rafId = 0;
+    const refresh = () => {
+      rafId = requestAnimationFrame(() => ScrollTrigger.refresh());
+    };
+    refresh();
+    document.fonts?.ready.then(refresh);
+    return () => cancelAnimationFrame(rafId);
   }, [ready, lang]);
 
   return (
