@@ -68,7 +68,7 @@ export default function Footer() {
               ))}
             </nav>
 
-            <div className="flex flex-wrap items-center gap-5 border-l border-ink/15 pl-6">
+            <div className="flex flex-wrap items-center gap-5 xl:border-l xl:border-ink/15 xl:pl-6">
               {SOCIAL_LINKS.map((social) => (
                 <a
                   key={social.label}
