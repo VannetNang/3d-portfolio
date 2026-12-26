@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import IntroLoader from "@/components/sections/IntroLoader";
 import Navbar from "@/components/shared/Navbar";
 import Hero from "@/sections/Hero";
+import Stats from "@/sections/Stats";
+import ProjectsSection from "./components/sections/project/ProjectSection";
 
 export default function App() {
   const [heroReady, setHeroReady] = useState(false); // loader starts revealing
@@ -30,6 +32,10 @@ export default function App() {
       <main>
         {/* Hero Section */}
         <Hero ready={heroReady} />
+
+        <Stats />
+
+        <ProjectsSection />
       </main>
     </>
   );

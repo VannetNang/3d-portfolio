@@ -4,7 +4,8 @@
     "about": "About",
     "projects": "Projects",
     "experience": "Experience",
-    "contact": "Contact"
+    "contact": "Contact",
+    "menu": "Menu"
   },
   "intro": {
     "welcome": "Welcome",
@@ -31,12 +32,90 @@
     "fig": "Interactive 3D room",
     "scroll": "Scroll",
     "location": "Phnom Penh, Cambodia",
+    "techStack": "Tech stack",
     "season": {
       "title": "Season",
       "spring": "Spring",
       "summer": "Summer",
       "autumn": "Autumn",
       "winter": "Winter"
+    }
+  },
+  "stats": {
+    "eyebrow": "By the numbers",
+    "years": {
+      "label": "Years Building",
+      "sub": "Production & Internship Mileage"
+    },
+    "projects": {
+      "label": "Full-Stack Projects",
+      "sub": "Dynamic Web Apps, PWAs & APIs"
+    },
+    "latency": {
+      "label": "Target API Latency",
+      "sub": "DB Query Optimization & Redis Caching"
+    }
+  },
+  "projects": {
+    "label": "Selected work",
+    "title": "Featured Projects",
+    "intro": "Five projects I built throughout my developer's journey.",
+    "features": "Key features",
+    "live_demo": "Live Demo",
+    "stack": "Tech stack",
+    "source_code": "Source Code",
+    "video_demo": "Video Demo",
+    "items": {
+      "onlineShopping": {
+        "kind": "Full-Stack MERN E-Commerce Platform",
+        "description": "An e-commerce platform with separate storefront and admin management domains, supporting product browsing, persistent carts, Stripe payments, and order tracking.",
+        "features": [
+          "Separated customer and admin login accounts",
+          "Admin dashboard to track store products and orders",
+          "Stripe online payment integration",
+          "RESTful APIs with JWT auth & Cloudinary uploads"
+        ]
+      },
+      "courseManagement": {
+        "kind": "RESTful API & Learning Platform Backend",
+        "description": "A platform and decoupled RESTful API for managing online courses, video lessons, student enrollments, analytics, and Bakong KHQR payments.",
+        "features": [
+          "RESTful Express API built with TypeScript",
+          "JWT auth and Zod validation",
+          "Redis caching for faster responses",
+          "Bakong KHQR payment integration",
+          "Cloudflare R2 and Cloudinary media storage"
+        ]
+      },
+      "posSystem": {
+        "kind": "Single-Domain Retail & KHQR POS System",
+        "description": "A single-domain retail checkout and inventory system built for fast counter operations, integrating admin/staff logins, stock tracking, receipts, and Bakong KHQR.",
+        "features": [
+          "Admin and staff portals hosted on a single domain",
+          "Static admin account and staff login accounts",
+          "Bakong KHQR payment integration",
+          "Sales tracking, stock updates, and receipt records"
+        ]
+      },
+      "portfolio2d": {
+        "kind": "Interactive 2D World Portfolio",
+        "description": "An interactive 2D game-inspired developer portfolio with explorable worlds, playable movement, bilingual localization, and WebP asset preloading.",
+        "features": [
+          "Built themed interactive worlds for About, Projects, Experiences, and Contact",
+          "Added playable movement with responsive touch joystick controls for mobile and tablet",
+          "Localized interface and project content in English and Japanese",
+          "Optimized WebP assets with two-tier preloading and background cache warming"
+        ]
+      },
+      "khmerFestival": {
+        "kind": "Interactive Cultural Web Archive",
+        "description": "An interactive cultural web archive showcasing traditional Cambodian festivals, heritage stories, photo galleries, and moderated community submissions.",
+        "features": [
+          "Search and category filters for Khmer and English festival posts",
+          "User post submissions and reviewer approval with Supabase RLS",
+          "Organized festival stories, dates, and photo galleries"
+        ]
+      }
     }
   }
 }

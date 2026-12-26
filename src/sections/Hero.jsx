@@ -171,30 +171,6 @@ export default function Hero({ ready = false }) {
           />
         </div>
       </div>
-
-      {/* Bottom bar: scroll cue / location / year */}
-      <div className="absolute inset-x-0 bottom-6">
-        <div className="mx-auto flex w-[90%] items-end justify-between font-mono text-xs text-ink/60 lg:w-[80%]">
-          <div className="hero-detail hero-lang invisible flex items-center gap-3 opacity-0">
-            <span
-              className="relative block h-10 w-px bg-ink/15"
-              aria-hidden="true"
-            >
-              <span className="scroll-line absolute inset-0 bg-ink" />
-            </span>
-            {t("hero.scroll")}
-          </div>
-
-          <div className="hero-detail hero-lang invisible hidden items-center gap-2 opacity-0 sm:flex">
-            <span aria-hidden="true" className="size-1.5 rounded-full bg-sun" />
-            {t("hero.location")}
-          </div>
-
-          <div className="hero-detail invisible opacity-0">
-            © {new Date().getFullYear()}
-          </div>
-        </div>
-      </div>
     </section>
   );
 }
