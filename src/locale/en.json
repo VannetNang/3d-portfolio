@@ -8,6 +8,12 @@
     "contact": "Contact",
     "menu": "Menu"
   },
+  "skills": {
+    "label": "Technical Stack",
+    "title": "Skills",
+    "intro": "Technologies and tools I use to build fast, reliable full-stack applications and interactive 3D experiences.",
+    "drag_hint": "Drag to rotate"
+  },
   "intro": {
     "welcome": "Welcome",
     "loading": "Loading experience...",
