@@ -244,24 +244,24 @@ export default function IntroLoader({ onComplete, onReveal }) {
       role="status"
       aria-live="polite"
       aria-label={t("intro.loading")}
-      className="fixed inset-0 z-100"
+      className="fixed inset-0 z-100 h-dvh overflow-hidden"
     >
       {/* The sheet: same grid paper as the whole site, so the swipe reveals matching paper */}
       <div className="sheet paper-grid absolute inset-0 overflow-hidden text-ink">
         {/* margin guides + top rule (all drawn on load) */}
         <div className="vguide absolute inset-y-0 left-[5vw] w-px bg-ink/20" />
         <div className="vguide absolute inset-y-0 right-[5vw] w-px bg-ink/20" />
-        <div className="rule absolute inset-x-0 top-[9vh] h-px bg-ink/40" />
+        <div className="rule absolute inset-x-0 top-[max(4.25rem,9dvh)] h-px bg-ink/40" />
 
-        <div className="fade absolute left-[5vw] top-[3vh] flex items-center gap-2 pl-3 text-sm">
+        <div className="fade absolute left-[5vw] top-[max(1.25rem,3dvh)] flex items-center gap-2 pl-3 text-sm">
           <span className="size-2 animate-pulse rounded-full bg-sun" />
           <span>{t("intro.loading")}</span>
         </div>
 
         {/* ---------- Wave band ---------- */}
-        <div className="band absolute inset-x-0 top-[20vh] h-[max(120px,16.67vw)]">
+        <div className="band absolute inset-x-0 top-[42%] h-[clamp(180px,24vmin,260px)] -translate-y-1/2 lg:top-[40%]">
           {/* sun + dashed orbit */}
-          <div className="sun absolute right-[10vw] top-0 aspect-square h-full">
+          <div className="sun absolute left-1/2 top-0 aspect-square h-full -translate-x-1/2 lg:left-auto lg:right-[10vw] lg:translate-x-0">
             <div className="absolute inset-[12%] rounded-full bg-sun" />
             <svg
               viewBox="0 0 100 100"
@@ -306,7 +306,7 @@ export default function IntroLoader({ onComplete, onReveal }) {
         </div>
 
         {/* ---------- Headline ---------- */}
-        <div className="absolute bottom-[14vh] left-[5vw] pl-3">
+        <div className="absolute bottom-[15dvh] left-[5vw] pl-3">
           <div className="overflow-hidden py-[0.15em]">
             <div
               className={`relative ${sizeClass}`}
@@ -331,7 +331,7 @@ export default function IntroLoader({ onComplete, onReveal }) {
 
         {/* ---------- Counter (outlined, fills at 100) ---------- */}
         <div
-          className="counter fade absolute bottom-[5vh] right-[5vw] pr-3 text-[clamp(3rem,9vw,9rem)] font-semibold leading-none tabular-nums"
+          className="counter fade absolute bottom-[5dvh] right-[5vw] pr-3 text-[clamp(3rem,9vw,9rem)] font-semibold leading-none tabular-nums"
           style={{ color: "transparent", WebkitTextStroke: `1px ${INK}` }}
           aria-hidden="true"
         >
