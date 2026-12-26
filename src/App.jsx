@@ -5,6 +5,7 @@ import Hero from "@/sections/Hero";
 import Stats from "@/sections/Stats";
 import ProjectsSection from "./components/sections/project/ProjectSection";
 import ExperienceSection from "./components/sections/experience/ExperienceSection";
+import ContactSection from "./components/sections/contact/ContactSection";
 
 export default function App() {
   const [heroReady, setHeroReady] = useState(false); // loader starts revealing
@@ -39,6 +40,8 @@ export default function App() {
         <ProjectsSection />
 
         <ExperienceSection />
+
+        <ContactSection />
       </main>
     </>
   );
