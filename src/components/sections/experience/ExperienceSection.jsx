@@ -34,7 +34,7 @@ function ExperienceItem({ exp }) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`View ${company} on Google Maps`}
-            className="exp-logo relative z-10 flex size-20 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-full border border-ink/15 bg-white p-2 shadow-sm transition-transform duration-200 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sun sm:size-28"
+            className="exp-logo relative z-10 flex size-20 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-full border border-ink/15 bg-white shadow-sm transition-transform duration-200 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sun sm:size-28"
             style={{
               boxShadow: "0 0 0 6px var(--color-paper, #f7f5f0)",
             }}
@@ -48,7 +48,7 @@ function ExperienceItem({ exp }) {
           </a>
         ) : (
           <div
-            className="exp-logo relative z-10 flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-full border border-ink/15 bg-white p-2 shadow-sm sm:size-28"
+            className="exp-logo relative z-10 flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-full border border-ink/15 bg-white shadow-sm sm:size-28"
             style={{
               boxShadow: "0 0 0 6px var(--color-paper, #f7f5f0)",
             }}
