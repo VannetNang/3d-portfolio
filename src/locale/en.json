@@ -117,5 +117,36 @@
         ]
       }
     }
+  },
+  "experience": {
+    "label": "Career",
+    "title": "Work Experience",
+    "intro": "Hands-on software development building real-time delivery tools, Telegram Mini Apps, and POS integrations.",
+    "responsibilities_label": "Responsibilities",
+    "items": {
+      "oneMoreLimited": {
+        "role": "Developer, Application Development (Intern)",
+        "period": "May 2026 - Aug 2026",
+        "summary": "Built OMR Smart Order & Delivery, a live GPS tracking PWA for delivery drivers and customers, and upgraded the main POS system so cashiers can assign drivers and share tracking links.",
+        "responsibilities": [
+          "Drafted UIs in Figma and wrote Product & Technical Requirement Documents (PRD, TRD).",
+          "Developed a Driver Delivery Tracking PWA with driver accounts and a customer live-location tracking page.",
+          "Implemented real-time GPS tracking between customers and drivers using WebSockets.",
+          "Integrated Google Maps UI & OSRM for delivery route optimization.",
+          "Implemented new features in the existing POS system and connected them with the PWA."
+        ]
+      },
+      "oneMoreRestaurant": {
+        "role": "Full-Stack Developer (Volunteer)",
+        "period": "Jan 2026 - Apr 2026",
+        "summary": "As a Full-Stack Developer (Volunteer), built OMR Web App, a Telegram Mini App where customers scan a QR code to order food directly, with automatic account creation upon Telegram login.",
+        "responsibilities": [
+          "Drafted UIs in Figma and developed a responsive frontend accordingly.",
+          "Built multi-tier authentication with Role-Based Access Control (RBAC) for varied customer permission levels.",
+          "Developed a Telegram bot for real-time information updates.",
+          "Implemented OTP verification for secure user onboarding and authentication."
+        ]
+      }
+    }
   }
 }
