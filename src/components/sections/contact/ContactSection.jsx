@@ -148,7 +148,7 @@ export default function ContactSection({ ready = true }) {
           </p>
         </header>
 
-        <div className="ct-grid grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+        <div className="ct-grid grid items-stretch gap-10 lg:grid-cols-2 lg:gap-16">
           {/* Left: Interactive 3D Office Diorama */}
           <div className="ct-canvas relative min-w-0">
             <ContactCanvas />
@@ -157,12 +157,12 @@ export default function ContactSection({ ready = true }) {
           {/* Right: 3-Field Contact Form */}
           <form
             onSubmit={handleSubmit}
-            className="ct-form flex min-w-0 flex-col gap-5"
+            className="ct-form flex h-full min-w-0 flex-col gap-5"
           >
             <div className="flex flex-col gap-2">
               <label
                 htmlFor="contact-name"
-                className="font-mono text-xs text-ink/65"
+                className="font-mono text-sm font-medium text-ink/80"
               >
                 {t("contact.name_label")}
               </label>
@@ -181,7 +181,7 @@ export default function ContactSection({ ready = true }) {
             <div className="flex flex-col gap-2">
               <label
                 htmlFor="contact-email"
-                className="font-mono text-xs text-ink/65"
+                className="font-mono text-sm font-medium text-ink/80"
               >
                 {t("contact.email_label")}
               </label>
@@ -197,10 +197,10 @@ export default function ContactSection({ ready = true }) {
               />
             </div>
 
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-1 flex-col gap-2">
               <label
                 htmlFor="contact-message"
-                className="font-mono text-xs text-ink/65"
+                className="font-mono text-sm font-medium text-ink/80"
               >
                 {t("contact.message_label")}
               </label>
@@ -212,11 +212,11 @@ export default function ContactSection({ ready = true }) {
                 value={form.message}
                 onChange={handleChange}
                 placeholder={t("contact.message_placeholder")}
-                className={`${inputClass} resize-none`}
+                className={`${inputClass} min-h-35 flex-1 resize-none`}
               />
             </div>
 
-            <div className="flex flex-wrap items-center gap-4 pt-2">
+            <div className="mt-auto flex flex-wrap items-center gap-4 pt-2">
               <motion.button
                 type="submit"
                 disabled={status === "sending"}
