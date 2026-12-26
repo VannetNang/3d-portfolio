@@ -355,6 +355,14 @@ function ToolsModel({ reducedMotion }) {
   );
 }
 
+function ResponsiveScale({ children }) {
+  const { width, height } = useThree((s) => s.size);
+  const minDim = Math.min(width, height);
+  // Keep every procedural model comfortably framed across mobile, tablet, and desktop
+  const scale = minDim < 240 ? 0.72 : minDim < 300 ? 0.82 : minDim < 340 ? 0.9 : 0.96;
+  return <group scale={scale}>{children}</group>;
+}
+
 function TouchActionHelper() {
   const gl = useThree((s) => s.gl);
   useEffect(() => {
@@ -399,9 +407,11 @@ export default function SkillModelCanvas({ category = "frontend" }) {
       <directionalLight position={[-5, 3, -4]} intensity={0.6} color="#e0f2fe" />
 
       <Suspense fallback={null}>
-        <FloatingGroup reducedMotion={reducedMotion}>
-          <CategoryModel category={category} reducedMotion={reducedMotion} />
-        </FloatingGroup>
+        <ResponsiveScale>
+          <FloatingGroup reducedMotion={reducedMotion}>
+            <CategoryModel category={category} reducedMotion={reducedMotion} />
+          </FloatingGroup>
+        </ResponsiveScale>
         <Environment preset="city" />
         <ContactShadows
           position={[0, -1.25, 0]}

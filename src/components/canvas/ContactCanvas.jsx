@@ -99,11 +99,12 @@ function FitModel({ children, lang }) {
   );
 }
 
-/* Keeps the model fully visible in any canvas aspect ratio. */
+/* Keeps the model comfortably scaled across mobile, tablet, and desktop without touching FRONT_DEG. */
 function Responsive({ children }) {
-  const size = useThree((s) => s.size);
-  const aspect = size.width / size.height;
-  const k = THREE.MathUtils.clamp(aspect / 1.1, 0.5, 1);
+  const { width, height } = useThree((s) => s.size);
+  const aspect = width / Math.max(height, 1);
+  const baseScale = width < 480 ? 0.78 : width < 768 ? 0.84 : width < 1024 ? 0.88 : 0.9;
+  const k = Math.min(baseScale, THREE.MathUtils.clamp(aspect / 1.05, 0.7, 0.95));
   return <group scale={k}>{children}</group>;
 }
 
@@ -153,7 +154,7 @@ function Controls({ coarse }) {
       maxAzimuthAngle={front + half}
       minPolarAngle={rad(POLAR_MIN_DEG)}
       maxPolarAngle={rad(POLAR_MAX_DEG)}
-      enableZoom={!coarse}
+      enableZoom={false}
       minDistance={ZOOM_MIN}
       maxDistance={ZOOM_MAX}
       zoomSpeed={0.6}
@@ -193,7 +194,7 @@ export default function ContactCanvas() {
   return (
     <div
       ref={wrap}
-      className="relative h-85 w-full min-w-0 sm:h-105 lg:h-125"
+      className="relative h-60 w-full max-w-full min-w-0 sm:h-72 md:h-80 lg:h-[380px]"
     >
       <div className="absolute inset-0">
         <Canvas
