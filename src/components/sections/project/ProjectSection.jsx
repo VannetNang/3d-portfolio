@@ -12,68 +12,22 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 /* ---------- Framer Motion (same language as the hero buttons) ---------- */
 const spring = { type: "spring", stiffness: 400, damping: 17 };
-const sweep = { duration: 0.4, ease: [0.76, 0, 0.24, 1] };
-const lift = {
-  rest: { scale: 1, y: 0 },
-  hover: { scale: 1.04, y: -2 },
-  tap: { scale: 0.96, y: 0 },
-};
-const fillUp = { rest: { y: "101%" }, hover: { y: "0%" } };
-const nudge = { rest: { x: 0, y: 0 }, hover: { x: 3, y: -3 } };
-// matches --color-ink and --color-paper
-const inkText = { rest: { color: "#14171c" }, hover: { color: "#ffffff" } };
 
 const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sun";
 
 const pad = (n) => String(n).padStart(2, "0");
 
-/* ---------- "View Source" button ---------- */
-function SourceButton({ href, label }) {
-  return (
-    <motion.a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      variants={lift}
-      initial="rest"
-      animate="rest"
-      whileHover="hover"
-      whileTap="tap"
-      transition={spring}
-      className={`relative inline-flex h-12 items-center overflow-hidden rounded-full border-2 border-ink bg-paper/60 px-6 text-[15px] font-medium text-ink backdrop-blur-sm ${focusRing}`}
-    >
-      <motion.span
-        aria-hidden="true"
-        variants={fillUp}
-        transition={sweep}
-        className="absolute inset-0 bg-ink"
-      />
-      <motion.span
-        variants={inkText}
-        transition={{ duration: 0.25 }}
-        className="relative z-10 flex items-center gap-2.5 whitespace-nowrap"
-      >
-        <Icon name="github" size={18} />
-        {label}
-        <motion.span
-          variants={nudge}
-          transition={spring}
-          className="grid size-6 place-items-center rounded-full bg-current/10"
-        >
-          <Icon name="arrowUpRight" size={14} />
-        </motion.span>
-      </motion.span>
-    </motion.a>
-  );
-}
+const pill =
+  "inline-flex items-center gap-2 whitespace-nowrap rounded-full px-5 py-2.5 text-sm font-medium";
 
 /* ---------- One project row ---------- */
 function ProjectRow({ project, index, total }) {
   const { t } = useTranslation();
-  const { key, title, tech, github, image, accent } = project;
+  const { key, title, tech, github, liveUrl, videoUrl, image, accent } =
+    project;
 
-  // Rows 1 and 3 (index 0, 2): info LEFT, laptop RIGHT.  Row 2: reversed.
+  // Rows 1, 3, 5 (index 0, 2, 4): info LEFT, laptop RIGHT. Rows 2, 4: reversed.
   const infoLeft = index % 2 === 0;
 
   const kind = t(`projects.items.${key}.kind`);
@@ -82,6 +36,9 @@ function ProjectRow({ project, index, total }) {
     returnObjects: true,
   });
   const features = Array.isArray(rawFeatures) ? rawFeatures : project.features;
+
+  const primaryUrl = liveUrl || videoUrl;
+  const isVideoOnly = !liveUrl && Boolean(videoUrl);
 
   return (
     <article
@@ -152,12 +109,34 @@ function ProjectRow({ project, index, total }) {
           </ul>
         </div>
 
-        {/* GSAP animates this wrapper; Framer animates the button inside */}
-        <div className="pj-item pt-2">
-          <SourceButton
+        {/* GSAP animates this wrapper; Framer animates the buttons inside */}
+        <div className="pj-item flex flex-wrap items-center gap-3 pt-2">
+          {primaryUrl && (
+            <motion.a
+              href={primaryUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              whileHover={{ scale: 1.03, y: -2 }}
+              whileTap={{ scale: 0.97 }}
+              transition={spring}
+              className={`${pill} bg-ink text-paper ${focusRing}`}
+            >
+              {isVideoOnly ? t("projects.video_demo") : t("projects.live_demo")}
+              <Icon name="arrowUpRight" size={16} />
+            </motion.a>
+          )}
+          <motion.a
             href={github}
-            label={t("projects.view_source")}
-          />
+            target="_blank"
+            rel="noopener noreferrer"
+            whileHover={{ scale: 1.03, y: -2 }}
+            whileTap={{ scale: 0.97 }}
+            transition={spring}
+            className={`${pill} border border-ink/25 bg-white/60 text-ink backdrop-blur ${focusRing}`}
+          >
+            <Icon name="github" size={16} />
+            {t("projects.source_code")}
+          </motion.a>
         </div>
       </div>
 
@@ -195,10 +174,10 @@ export default function ProjectsSection({ ready = true }) {
 
   /* ---------- Scroll-driven animation ----------
      Each row has its own ScrollTrigger:
-       - scrolling INTO view  -> "play":    text slides in from its side, the laptop
-                                            arrives from the opposite side and its lid opens
-       - scrolling PAST it    -> "reverse": it plays backwards (lid closes, text leaves)
-       - scrolling back up    -> "play" again, and so on.
+     - scrolling INTO view  -> "play":    text slides in from its side, the laptop
+                                          arrives from the opposite side and its lid opens
+     - scrolling PAST it    -> "reverse": it plays backwards (lid closes, text leaves)
+     - scrolling back up    -> "play" again, and so on.
      toggleActions order is: onEnter  onLeave  onEnterBack  onLeaveBack.
      Re-created on language change, so the section re-animates like the rest of the site. */
   useGSAP(

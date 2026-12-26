@@ -1,23 +1,15 @@
-/* Featured projects.
-   - `title`, `tech` and `github` are the same in every language.
-   - `kind`, `description`, `features` are the English source of truth: the locale
-     files (projects.items.<key>.*) translate them for Khmer / Japanese.
-   - `image`: put screenshots in public/images/projects/ (16:10 looks best; a taller
-     full-page screenshot will slowly scroll on hover). If a file is missing, the
-     laptop shows a neat placeholder instead of a broken image.
-   - `accent`: one palette colour per project (tints, dots, index number). */
 export const PROJECTS = [
   {
     key: "onlineShopping",
     title: "Online Shopping System",
-    kind: "Full-Stack MERN E-Commerce App",
+    kind: "Full-Stack MERN E-Commerce Platform",
     description:
-      "A robust MERN stack application with an admin dashboard for inventory management and a friendly storefront for browsing, cart management, Stripe checkout and order tracking.",
+      "An e-commerce platform with separate storefront and admin management domains, supporting product browsing, persistent carts, Stripe payments, and order tracking.",
     features: [
-      "JWT auth & bcrypt security",
-      "Cart & Stripe checkout integration",
-      "Image upload via Cloudinary & Multer",
-      "Role-based admin dashboard (CRUD)",
+      "Separated customer and admin login accounts",
+      "Admin dashboard to track store products and orders",
+      "Stripe online payment integration",
+      "RESTful APIs with JWT auth & Cloudinary uploads",
     ],
     tech: [
       "React.js",
@@ -31,21 +23,22 @@ export const PROJECTS = [
       "Cloudinary",
     ],
     github: "https://github.com/VannetNang/online-shopping.git",
-    image: "/images/projects/online-shopping.png",
+    liveUrl: "https://online-shopping-eta-nine.vercel.app/",
+    image: "/images/thumbnails/online-shopping.webp",
     accent: "var(--color-sun)",
   },
   {
     key: "courseManagement",
     title: "Course Management System",
-    kind: "CMS Backend API",
+    kind: "RESTful API & Learning Platform Backend",
     description:
-      "A decoupled, high-performance backend REST API for managing courses, student enrollments, lessons, sales analytics and secure Bakong payments. Built in collaboration with a frontend partner.",
+      "A platform and decoupled RESTful API for managing online courses, video lessons, student enrollments, analytics, and Bakong KHQR payments.",
     features: [
-      "JWT-based route protection",
-      "Course & lesson CRUD",
-      "Student progress tracking",
-      "Sales reporting endpoints",
-      "Interactive Swagger docs (/api-docs)",
+      "RESTful Express API built with TypeScript",
+      "JWT auth and Zod validation",
+      "Redis caching for faster responses",
+      "Bakong KHQR payment integration",
+      "Cloudflare R2 and Cloudinary media storage",
     ],
     tech: [
       "TypeScript",
@@ -54,35 +47,67 @@ export const PROJECTS = [
       "PostgreSQL",
       "Prisma ORM",
       "Redis",
+      "Cloudflare R2",
       "Cloudinary",
-      "Bakong Payment",
+      "Bakong KHQR",
     ],
     github: "https://github.com/VannetNang/course-management-system.git",
-    image: "/images/projects/course-management.png",
+    liveUrl: null,
+    videoUrl: "https://youtu.be/6AT3ktaC1zk?si=_CgBXt1z21jYOkpM",
+    image: "/images/thumbnails/course-management.webp",
     accent: "var(--color-ruri)",
   },
   {
     key: "posSystem",
-    title: "POS System Backend",
-    kind: "Laravel API & KHQR Engine",
+    title: "POS Mini Mart",
+    kind: "Single-Domain Retail & KHQR POS System",
     description:
-      "A robust Laravel backend API handling inventory CRUD, stateful authentication, cross-device cart logic, automated pricing and native Bakong KHQR payments, paired with an admin dashboard.",
+      "A single-domain retail checkout and inventory system built for fast counter operations, integrating admin/staff logins, stock tracking, receipts, and Bakong KHQR.",
     features: [
-      "Stateful Sanctum authentication",
-      "Backend-driven cart engine",
-      "Automated order calculations",
-      "Native Bakong KHQR payment generation",
-      "Clean service-class architecture",
+      "Admin and staff portals hosted on a single domain",
+      "Static admin account and staff login accounts",
+      "Bakong KHQR payment integration",
+      "Sales tracking, stock updates, and receipt records",
     ],
-    tech: [
-      "Laravel 12",
-      "Laravel Sanctum",
-      "Bakong KHQR SDK",
-      "SQLite / PostgreSQL",
-      "Tailwind CSS (Admin)",
-    ],
-    github: "https://github.com/VannetNang/pos-system.git",
-    image: "/images/projects/pos-system.png",
+    tech: ["Laravel", "React", "TypeScript", "MySQL", "Bakong KHQR"],
+    github: "https://github.com/VannetNang/pos-mini-mart-system.git",
+    liveUrl: "https://pos-system-one-umber.vercel.app/",
+    image: "/images/thumbnails/pos-mini-mart.webp",
     accent: "var(--color-tokiwa)",
+  },
+  {
+    key: "portfolio2d",
+    title: "2D Game World Portfolio",
+    kind: "Interactive 2D World Portfolio",
+    description:
+      "An interactive 2D game-inspired developer portfolio with explorable worlds, playable movement, bilingual localization, and WebP asset preloading.",
+    features: [
+      "Built themed interactive worlds for About, Projects, Experiences, and Contact",
+      "Added playable movement with responsive touch joystick controls for mobile and tablet",
+      "Localized interface and project content in English and Japanese",
+      "Optimized WebP assets with two-tier preloading and background cache warming",
+    ],
+    tech: ["Svelte 5", "SvelteKit", "TypeScript", "HTML5 Canvas", "Cloudflare"],
+    github: "https://github.com/VannetNang/2d-game-portfolio.git",
+    liveUrl: "https://vannetnang.cv",
+    image: "/images/thumbnails/2d-portfolio.webp",
+    accent: "var(--color-yamabuki)",
+  },
+  {
+    key: "khmerFestival",
+    title: "Khmer Festival Digital Archive",
+    kind: "Interactive Cultural Web Archive",
+    description:
+      "An interactive cultural web archive showcasing traditional Cambodian festivals, heritage stories, photo galleries, and moderated community submissions.",
+    features: [
+      "Search and category filters for Khmer and English festival posts",
+      "User post submissions and reviewer approval with Supabase RLS",
+      "Organized festival stories, dates, and photo galleries",
+    ],
+    tech: ["Next.js", "TypeScript", "Supabase"],
+    github: "https://github.com/VannetNang/khmer-festival.git",
+    liveUrl: "https://khmer-festival-beta.vercel.app/",
+    image: "/images/thumbnails/khmer-festival.webp",
+    accent: "var(--color-sun)",
   },
 ];
