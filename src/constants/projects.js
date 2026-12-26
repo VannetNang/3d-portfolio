@@ -1,5 +1,41 @@
 export const PROJECTS = [
   {
+    key: "portfolio2d",
+    title: "2D Game World Portfolio",
+    kind: "Interactive 2D World Portfolio",
+    description:
+      "An interactive 2D game-inspired developer portfolio with explorable worlds, playable movement, bilingual localization, and WebP asset preloading.",
+    features: [
+      "Built themed interactive worlds for About, Projects, Experiences, and Contact",
+      "Added playable movement with responsive touch joystick controls for mobile and tablet",
+      "Localized interface and project content in English and Japanese",
+      "Optimized WebP assets with two-tier preloading and background cache warming",
+    ],
+    tech: ["Svelte 5", "SvelteKit", "TypeScript", "HTML5 Canvas", "Cloudflare"],
+    github: "https://github.com/VannetNang/2d-game-portfolio.git",
+    liveUrl: "https://vannetnang.cv",
+    image: "/images/thumbnails/2d-portfolio.webp",
+    accent: "var(--color-yamabuki)",
+  },
+  {
+    key: "posSystem",
+    title: "POS Mini Mart",
+    kind: "Single-Domain Retail & KHQR POS System",
+    description:
+      "A single-domain retail checkout and inventory system built for fast counter operations, integrating admin/staff logins, stock tracking, receipts, and Bakong KHQR.",
+    features: [
+      "Admin and staff portals hosted on a single domain",
+      "Static admin account and staff login accounts",
+      "Bakong KHQR payment integration",
+      "Sales tracking, stock updates, and receipt records",
+    ],
+    tech: ["Laravel", "React", "TypeScript", "MySQL", "Bakong KHQR"],
+    github: "https://github.com/VannetNang/pos-mini-mart-system.git",
+    liveUrl: "https://pos-system-one-umber.vercel.app/",
+    image: "/images/thumbnails/pos-mini-mart.webp",
+    accent: "var(--color-tokiwa)",
+  },
+  {
     key: "onlineShopping",
     title: "Online Shopping System",
     kind: "Full-Stack MERN E-Commerce Platform",
@@ -56,42 +92,6 @@ export const PROJECTS = [
     videoUrl: "https://youtu.be/6AT3ktaC1zk?si=_CgBXt1z21jYOkpM",
     image: "/images/thumbnails/course-management.webp",
     accent: "var(--color-ruri)",
-  },
-  {
-    key: "posSystem",
-    title: "POS Mini Mart",
-    kind: "Single-Domain Retail & KHQR POS System",
-    description:
-      "A single-domain retail checkout and inventory system built for fast counter operations, integrating admin/staff logins, stock tracking, receipts, and Bakong KHQR.",
-    features: [
-      "Admin and staff portals hosted on a single domain",
-      "Static admin account and staff login accounts",
-      "Bakong KHQR payment integration",
-      "Sales tracking, stock updates, and receipt records",
-    ],
-    tech: ["Laravel", "React", "TypeScript", "MySQL", "Bakong KHQR"],
-    github: "https://github.com/VannetNang/pos-mini-mart-system.git",
-    liveUrl: "https://pos-system-one-umber.vercel.app/",
-    image: "/images/thumbnails/pos-mini-mart.webp",
-    accent: "var(--color-tokiwa)",
-  },
-  {
-    key: "portfolio2d",
-    title: "2D Game World Portfolio",
-    kind: "Interactive 2D World Portfolio",
-    description:
-      "An interactive 2D game-inspired developer portfolio with explorable worlds, playable movement, bilingual localization, and WebP asset preloading.",
-    features: [
-      "Built themed interactive worlds for About, Projects, Experiences, and Contact",
-      "Added playable movement with responsive touch joystick controls for mobile and tablet",
-      "Localized interface and project content in English and Japanese",
-      "Optimized WebP assets with two-tier preloading and background cache warming",
-    ],
-    tech: ["Svelte 5", "SvelteKit", "TypeScript", "HTML5 Canvas", "Cloudflare"],
-    github: "https://github.com/VannetNang/2d-game-portfolio.git",
-    liveUrl: "https://vannetnang.cv",
-    image: "/images/thumbnails/2d-portfolio.webp",
-    accent: "var(--color-yamabuki)",
   },
   {
     key: "khmerFestival",
