@@ -163,5 +163,15 @@
     "sending": "送信中...",
     "success": "送信しました。近日中にご返信いたします。",
     "error": "送信に失敗しました。もう一度お試しください。"
+  },
+  "footer": {
+    "tagline": "プノンペンを拠点に、洗練されたWebアプリと3Dインタラクティブ体験を構築するフルスタック開発者。",
+    "nav": {
+      "projects": "制作実績",
+      "experience": "職務経歴",
+      "contact": "お問い合わせ"
+    },
+    "rights": "All rights reserved.",
+    "back_to_top": "トップへ戻る"
   }
 }
