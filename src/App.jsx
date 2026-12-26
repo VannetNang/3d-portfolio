@@ -4,6 +4,7 @@ import Navbar from "@/components/shared/Navbar";
 import Hero from "@/sections/Hero";
 import Stats from "@/sections/Stats";
 import ProjectsSection from "./components/sections/project/ProjectSection";
+import ExperienceSection from "./components/sections/experience/ExperienceSection";
 
 export default function App() {
   const [heroReady, setHeroReady] = useState(false); // loader starts revealing
@@ -36,6 +37,8 @@ export default function App() {
         <Stats />
 
         <ProjectsSection />
+
+        <ExperienceSection />
       </main>
     </>
   );
