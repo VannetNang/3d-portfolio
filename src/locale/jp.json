@@ -148,5 +148,20 @@
         ]
       }
     }
+  },
+  "contact": {
+    "label": "お問い合わせ",
+    "title": "コンタクト",
+    "intro": "開発案件や採用・インターンのご相談など、お気軽にメッセージをお送りください。",
+    "name_label": "お名前",
+    "name_placeholder": "山田 太郎",
+    "email_label": "メールアドレス",
+    "email_placeholder": "you@example.com",
+    "message_label": "メッセージ",
+    "message_placeholder": "ご相談内容をご記入ください...",
+    "submit": "送信する",
+    "sending": "送信中...",
+    "success": "送信しました。近日中にご返信いたします。",
+    "error": "送信に失敗しました。もう一度お試しください。"
   }
 }
