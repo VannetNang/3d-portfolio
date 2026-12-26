@@ -117,7 +117,7 @@ export default function Stats() {
   return (
     <section id="stats" ref={root} className="relative py-12">
       <ul className="mx-auto grid w-[90%] grid-cols-1 gap-4 sm:grid-cols-3 2xl:w-[80%]">
-        {STATS.map((s, i) => {
+        {STATS.map((s) => {
           const StatIcon = s.icon;
 
           return (
