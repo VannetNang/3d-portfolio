@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import IntroLoader from "@/components/sections/IntroLoader";
 import Navbar from "@/components/shared/Navbar";
-import Hero from "@/sections/Hero";
-import Stats from "@/sections/Stats";
+import Footer from "@/components/shared/Footer";
+import Hero from "@/components/sections/hero/Hero";
+import Stats from "@/components/sections/Stats";
 import ProjectsSection from "./components/sections/project/ProjectSection";
 import ExperienceSection from "./components/sections/experience/ExperienceSection";
 import ContactSection from "./components/sections/contact/ContactSection";
@@ -43,6 +44,8 @@ export default function App() {
 
         <ContactSection />
       </main>
+
+      <Footer />
     </>
   );
 }
