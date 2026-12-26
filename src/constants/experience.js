@@ -6,7 +6,7 @@ export const WORK_EXPERIENCES = [
     company: "One More Limited",
     mapUrl: "https://maps.app.goo.gl/v1rQZnwD5HchN5KB7",
     accent: "var(--color-sun)",
-    tech: ["TypeScript", "Vue 3", "Laravel", "WebSocket", "REST API"],
+    tech: ["TypeScript", "React JS", "FastAPI", "WebSocket", "REST API"],
   },
   {
     key: "oneMoreRestaurant",
