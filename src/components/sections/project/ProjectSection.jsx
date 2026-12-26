@@ -144,19 +144,16 @@ function ProjectRow({ project, index, total }) {
       <div
         className={`pj-mock relative min-w-0 ${infoLeft ? "" : "md:order-1"}`}
       >
-        <div className="mx-auto w-full lg:w-[84%]">
+        <div className="mx-auto w-[92%] sm:w-[88%]">
           {primaryUrl ? (
-            <motion.a
+            <a
               href={primaryUrl}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${title} — ${
                 isVideoOnly ? t("projects.video_demo") : t("projects.live_demo")
               }`}
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.99 }}
-              transition={spring}
-              className={`block cursor-pointer rounded-2xl ${focusRing}`}
+              className={`group block cursor-pointer rounded-2xl ${focusRing}`}
             >
               <LaptopMockup
                 src={image}
@@ -164,14 +161,16 @@ function ProjectRow({ project, index, total }) {
                 label={title}
                 accent={accent}
               />
-            </motion.a>
+            </a>
           ) : (
-            <LaptopMockup
-              src={image}
-              alt={`${title} preview`}
-              label={title}
-              accent={accent}
-            />
+            <div className="group">
+              <LaptopMockup
+                src={image}
+                alt={`${title} preview`}
+                label={title}
+                accent={accent}
+              />
+            </div>
           )}
         </div>
       </div>

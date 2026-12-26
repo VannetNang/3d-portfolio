@@ -2,14 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 /**
- * Pure CSS/Tailwind laptop. Everything is sized in % of its own width, so it
- * scales cleanly from a phone to a wide column.
- *
- * Props
- *  src     screenshot url (16:10 fits exactly; taller images scroll on hover)
- *  alt     image description
- *  label   text for the placeholder when there is no image (e.g. project title)
- *  accent  CSS colour for the placeholder tint
+ * Pure CSS/Tailwind front-facing MacBook-style laptop mockup.
  *
  * Hooks for animation (GSAP targets these classes):
  *  .lm-lid     the screen half, so it can "open" like a real lid
@@ -25,22 +18,30 @@ export default function LaptopMockup({
   const [failed, setFailed] = useState(!src);
 
   return (
-    <div className={`relative mx-auto w-full ${className}`}>
-      {/* soft contact shadow on the "desk" */}
+    <div
+      className={`relative mx-auto w-full transition-transform duration-500 ease-out group-hover:scale-[1.03] ${className}`}
+    >
+      {/* soft contact shadow directly on the paper grid */}
       <div
         aria-hidden="true"
-        className="absolute inset-x-[8%] -bottom-4 h-6 rounded-[50%] bg-ink/25 blur-xl"
+        className="pointer-events-none absolute inset-x-[6%] -bottom-4 h-6 rounded-[50%] bg-ink/20 blur-xl"
       />
 
-      {/* ---------- Lid: bezel + camera + screen ---------- */}
-      <div className="lm-lid relative rounded-t-[1.1rem] rounded-b-md bg-ink p-[2.4%] pb-[2.8%]">
+      {/* ---------- Lid: crisp silver rim + glossy dark bezel + camera + screen ---------- */}
+      <div
+        className="lm-lid relative rounded-t-[0.95rem] rounded-b-[3px] border border-[#cbd5e1] p-[2.2%] pb-[2.6%] shadow-[0_12px_32px_rgba(15,23,42,0.16)]"
+        style={{
+          backgroundImage:
+            "linear-gradient(160deg, #111827 0%, #0f172a 65%, #090d16 100%)",
+        }}
+      >
         {/* camera dot */}
         <span
           aria-hidden="true"
-          className="absolute left-1/2 top-[1.2%] size-1.5 -translate-x-1/2 rounded-full bg-paper/30 ring-2 ring-paper/10"
+          className="absolute left-1/2 top-[1.15%] size-1.5 -translate-x-1/2 rounded-full bg-white/25 ring-1 ring-white/15"
         />
 
-        <div className="lm-screen group relative aspect-16/10 overflow-hidden rounded-[0.4rem] bg-paper">
+        <div className="lm-screen relative aspect-16/10 overflow-hidden rounded-[0.35rem] bg-[#0f172a]">
           {failed ? (
             <Placeholder label={label} accent={accent} />
           ) : (
@@ -50,7 +51,7 @@ export default function LaptopMockup({
               loading="lazy"
               draggable={false}
               onError={() => setFailed(true)}
-              className="h-full w-full object-cover object-top transition-[object-position] duration-[4s] ease-in-out group-hover:object-bottom"
+              className="size-full object-cover object-top transition-[object-position] duration-4000 ease-in-out group-hover:object-bottom"
             />
           )}
 
@@ -60,24 +61,24 @@ export default function LaptopMockup({
             className="pointer-events-none absolute inset-0"
             style={{
               backgroundImage:
-                "linear-gradient(115deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0) 38%)",
+                "linear-gradient(115deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0) 36%)",
             }}
           />
         </div>
       </div>
 
-      {/* ---------- Base: slightly wider than the lid, with the thumb notch ---------- */}
+      {/* ---------- Base: sleek horizontal aluminum lip with thumb notch ---------- */}
       <div
         aria-hidden="true"
-        className="relative mx-[-3%] h-3 rounded-b-[1.2rem] rounded-t-xs border-t border-white/60 sm:h-3.5"
+        className="relative mx-[-4.5%] h-2.5 rounded-b-[0.9rem] rounded-t-xs border-t border-white/80 sm:h-3"
         style={{
           backgroundImage:
-            "linear-gradient(to bottom, #eef0f4 0%, #cfd3da 62%, #aeb4be 100%)",
+            "linear-gradient(180deg, #e5e7eb 0%, #cbd5e1 55%, #94a3b8 100%)",
           boxShadow:
-            "inset 0 1px 0 rgba(255,255,255,0.85), 0 2px 6px rgba(20,23,28,0.12)",
+            "inset 0 1px 0 rgba(255,255,255,0.85), 0 6px 14px rgba(15,23,42,0.16)",
         }}
       >
-        <span className="absolute left-1/2 top-0 h-1.5 w-[15%] -translate-x-1/2 rounded-b-md bg-ink/25 shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)]" />
+        <span className="absolute left-1/2 top-0 h-1.5 w-[15%] -translate-x-1/2 rounded-b-md bg-[#475569]/45 shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)]" />
       </div>
     </div>
   );
@@ -89,7 +90,7 @@ function Placeholder({ label, accent }) {
 
   return (
     <div
-      className="grid h-full w-full place-items-center"
+      className="grid size-full place-items-center"
       style={{
         backgroundColor: `color-mix(in srgb, ${accent} 10%, white)`,
         backgroundImage:
